@@ -1,0 +1,55 @@
+/* Shared reading, keyboard and small-screen improvements for the lesson. */
+:root { color-scheme: light; }
+body { line-height: 1.6; }
+button, a, input, select, textarea, [role="button"], summary { touch-action: manipulation; }
+button, [role="button"] { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible,
+select:focus-visible, summary:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 4px;
+}
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 18px;
+  border-radius: 10px; color: #fff; background: #172554; transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+.step-section:not(.workshop) .text-xs { font-size: .875rem; line-height: 1.6; }
+.step-section:not(.workshop) textarea, #homework-prompt-input { font-size: 1rem; line-height: 1.6; }
+.step-section button, header button, #learning-report, #learning-reset { min-height: 44px; }
+.step-section .text-slate-400, header .text-slate-400 { color: #52617a; }
+.nav-pill { min-height: 44px; font-size: .875rem; }
+.nav-pill[aria-current="step"] { outline: 2px solid #0f172a; outline-offset: 2px; }
+main { min-width: 0; }
+.step-section { overflow-wrap: anywhere; }
+.step-section > .flex.justify-between { gap: 12px; flex-wrap: wrap; }
+.step-section h2:focus { outline: none; }
+.step-section h2:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 6px; border-radius: 3px; }
+#step1-preview { height: auto; min-height: 240px; overflow: visible; }
+#step1-preview > div { min-height: 205px; }
+#step-3 [onclick^="flipPromptCard"] { height: 320px; }
+#step-3 .card-inner .font-mono { font-family: inherit; font-size: .875rem; line-height: 1.5; }
+.prompt-sort-item { flex-wrap: wrap; gap: 8px; }
+.prompt-sort-item > span:first-child { flex: 1 1 65%; }
+.prompt-sort-item button { flex: 0 0 44px; min-width: 44px; }
+.prompt-sort-item button:disabled { opacity: .4; cursor: not-allowed; }
+.quiz-question h5 { font-family: 'Nunito', sans-serif; font-size: 1rem; line-height: 1.5; }
+.quiz-choice { font-size: .9375rem; }
+.quiz-choice:disabled { cursor: default; }
+.quiz-choice.is-correct { color: #064e3b; background: #d1fae5; border-color: #047857; }
+.quiz-choice.is-wrong { color: #881337; background: #ffe4e6; border-color: #be123c; }
+.quiz-feedback { margin-top: 10px; font-size: .9375rem; color: #334155; }
+.quiz-retry { margin-top: 10px; padding: 8px 12px; border: 1px solid #4338ca; color: #3730a3;
+  border-radius: 10px; background: #eef2ff; font-weight: 700; }
+.course-dialog { border: 0; padding: 0; width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - 32px);
+  overflow-y: auto; color: #1e293b; background: #fff; border-radius: 24px; box-shadow: 0 24px 80px #0f172a55; }
+.course-dialog::backdrop { background: #0f172ab8; backdrop-filter: blur(4px); }
+#analytics-close { min-width: 44px; min-height: 44px; flex: none; }
+.course-sound { padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: .875rem; color: #334155; background: white; }
+@media (max-width: 600px) {
+  body > header { position: static; }
+  .step-section:not(.workshop) > .p-6, .step-section:not(.workshop) > .p-8 { padding: 20px; }
+  .step-section > .flex.justify-between > button { flex: 1 1 170px; justify-content: center; }
+  #step-3 [onclick^="flipPromptCard"] { height: 300px; }
+  .course-dialog > div { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
