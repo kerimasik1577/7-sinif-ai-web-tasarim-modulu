@@ -512,7 +512,7 @@
 <div class="work-grid"><div class="work-controls"><div class="work-panel"><div class="work-heading"><span>01</span><div><h3>İlham panosu</h3><p>Bir başlangıç fikrini seç ve kendi cümlelerinle değiştir.</p></div></div><div class="work-ideas"><button type="button" onclick="fillSamplePrompt('pizza')"><span>🍕</span><b>Pizza dükkanı</b><small>Lezzetli bir menü</small></button><button type="button" onclick="fillSamplePrompt('robot')"><span>🤖</span><b>Robotik kulübü</b><small>Teknolojiyi keşfet</small></button><button type="button" onclick="fillSamplePrompt('game')"><span>🎮</span><b>Oyun takımı</b><small>Takımını tanıt</small></button></div><button type="button" id="work-use-studio" class="work-secondary work-full">↪ 5. bölümdeki istemimi kullan</button></div>
 <div class="work-panel"><div class="work-heading"><span>02</span><div><h3>Kendi istemini yaz</h3><p>Konu, kitle, görünüm ve sayfa bölümlerini anlat.</p></div></div><label for="free-prompt-input">Yapay zekâya ne söylemek istersin?</label><textarea id="free-prompt-input" rows="7" maxlength="1200" oninput="analyzeFreePrompt()" placeholder="Örneğin: Okul arkadaşlarım için yeşil temalı bir doğa kulübü sitesi tasarla. Üst menü, üç bilgi kartı ve destek düğmesi olsun."></textarea><div class="work-count"><span>En fazla 1200 karakter</span><span id="work-char-count">0 / 1200</span></div>
 <div class="work-prompt"><div class="work-count"><h4>İstem kontrolü</h4><strong id="custom-prompt-score-badge">İstem Gücü: %0</strong></div><p id="prompt-quality-label">Yazmaya başla...</p><div class="work-meter"><div id="prompt-quality-bar" style="width:0%"></div></div><div class="work-criteria"><span id="crit-role">Rol / Kimlik</span><span id="crit-topic">Konu / Başlık</span><span id="crit-color">Renk / Tema</span><span id="crit-comp">Kart / Buton / Menü</span></div><p class="work-hint">Bu göstergeler anahtar kelimeleri kontrol eder; tek başına istemin kalitesini ölçmez.</p></div><button id="build-free-site-btn" type="button" onclick="buildCustomFreeWebsite()" class="work-primary work-full">✨ İstemimle örnek site oluştur</button></div></div>
-<div class="work-output"><div class="work-panel"><div class="work-heading"><span>03</span><div><h3>Fikrin ekranda</h3><p>Oluşan örneği incele ve eksiklerini bul.</p></div></div><div class="work-device"><button id="work-free-desktop" type="button" aria-pressed="true">▣ Bilgisayar</button><button id="work-free-mobile" type="button" aria-pressed="false">▯ Telefon</button></div><div class="work-browser"><div class="work-browser-bar"><i></i><i></i><i></i><span>Öğrenci sitesi · Yerel önizleme</span></div><div class="work-frame"><div id="free-site-placeholder" class="work-empty"><span>🎨</span><h4>Henüz bir tasarım yok</h4><p>İstemini yaz ve oluştur düğmesine bas.</p></div><div id="free-site-loader" class="hidden work-empty"><span>⏳</span><p>Örnek hazırlanıyor...</p></div><iframe id="free-site-iframe" title="Serbest istemle oluşturulan site örneği" class="hidden" sandbox="allow-scripts" style="width:100%;height:450px;border:0;background:white"></iframe></div></div><p id="free-site-status" class="work-status" role="status">İstemini bekliyorum...</p></div><div class="work-panel"><div class="work-heading"><span>04</span><div><h3>Bir adım daha geliştir</h3><p>Örneği inceleyip istemine yeni bir ayrıntı ekle.</p></div></div><div class="work-tips"><button type="button" data-tip="Yazıları büyük ve okunaklı yap.">Aa · Okunabilirlik</button><button type="button" data-tip="Telefon ekranına uyumlu bir düzen kullan.">▯ · Mobil uyum</button><button type="button" data-tip="Bilgileri güvenilir kaynaklardan kontrol et.">✓ · Güvenilir bilgi</button></div><p class="work-hint">İpucunu ekledikten sonra kendi cümlenle düzenle ve tekrar oluştur. Yerel örnek motoru her ayrıntıyı uygulamayabilir.</p></div></div></div><div class="work-safe">🔒 Kişisel bilgi paylaşma. Bu bölüm gerçek üretken AI değil, istemdeki bazı özellikleri gösteren yerel bir şablon simülasyonudur.</div><details class="work-note" open><summary>📝 Görev notum <span>Öğrenme kanıtı</span></summary><label for="maarif-note-7">İlk ve son tasarım arasında ne değişti?</label><textarea id="maarif-note-7" rows="2" maxlength="400" placeholder="İlk tasarım ile son tasarım arasındaki farkı yaz."></textarea><button type="button" class="work-secondary" onclick="saveMaarifNote(7)">Notumu kaydet</button><p id="maarif-status-7" role="status"></p></details><div class="work-nav"><button type="button" class="work-secondary" onclick="goToStep(6)">← Önceki görev</button><button type="button" class="work-primary" onclick="goToStep(8)">Sonraki: Kendimi değerlendiriyorum →</button></div></section>
+<div class="work-output"><div class="work-panel"><div class="work-heading"><span>03</span><div><h3>Fikrin ekranda</h3><p>Oluşan örneği incele ve eksiklerini bul.</p></div></div><div class="work-device"><button id="work-free-desktop" type="button" aria-pressed="true">▣ Bilgisayar</button><button id="work-free-mobile" type="button" aria-pressed="false">▯ Telefon</button></div><div class="work-browser"><div class="work-browser-bar"><i></i><i></i><i></i><span>Öğrenci sitesi · Yerel önizleme</span></div><div class="work-frame"><div id="free-site-placeholder" class="work-empty"><span>🎨</span><h4>Henüz bir tasarım yok</h4><p>İstemini yaz ve oluştur düğmesine bas.</p></div><div id="free-site-loader" class="hidden work-empty"><span>⏳</span><p>Örnek hazırlanıyor...</p></div><iframe id="free-site-iframe" title="Serbest istemle oluşturulan site örneği" class="hidden" sandbox="allow-scripts" style="width:100%;height:450px;border:0;background:white"></iframe></div></div><p id="free-site-status" class="work-status" role="status">İstemini bekliyorum...</p></div><div class="work-panel"><div class="work-heading"><span>04</span><div><h3>Bir adım daha geliştir</h3><p>Örneği inceleyip istemine yeni bir ayrıntı ekle.</p></div></div><div class="work-tips"><button type="button" data-tip="Yazıları büyük ve okunaklı yap.">Aa · Okunabilirlik</button><button type="button" data-tip="Telefon ekranına uyumlu bir düzen kullan.">▯ · Mobil uyum</button><button type="button" data-tip="Bilgileri güvenilir kaynaklardan kontrol et.">✓ · Güvenilir bilgi</button></div><p class="work-hint">İpucunu ekledikten sonra kendi cümlenle düzenle ve tekrar oluştur. Yerel örnek motoru her ayrıntıyı uygulamayabilir.</p></div></div></div><div class="work-safe">🔒 Kişisel bilgi paylaşma. Bu bölüm yerel bir şablon simülasyonudur. Konuyu, renkleri, kart sayısını ve bazı bölüm tercihlerini tanır; tüm istemleri anlayan gerçek bir yapay zekâ değildir.</div><details class="work-note" open><summary>📝 Görev notum <span>Öğrenme kanıtı</span></summary><label for="maarif-note-7">İlk ve son tasarım arasında ne değişti?</label><textarea id="maarif-note-7" rows="2" maxlength="400" placeholder="İlk tasarım ile son tasarım arasındaki farkı yaz."></textarea><button type="button" class="work-secondary" onclick="saveMaarifNote(7)">Notumu kaydet</button><p id="maarif-status-7" role="status"></p></details><div class="work-nav"><button type="button" class="work-secondary" onclick="goToStep(6)">← Önceki görev</button><button type="button" class="work-primary" onclick="goToStep(8)">Sonraki: Kendimi değerlendiriyorum →</button></div></section>
 
         <!-- ========================================================================= -->
         <!-- ADIM 8: DEĞERLENDİRME QUİZİ & EV ÖDEVİ (75-80 DK) -->
@@ -899,7 +899,8 @@
             loader.classList.remove('hidden');
             playTone('click');
 
-            const generatedHTML = buildSmartFallbackHTML(rawPrompt);
+            let generatedHTML;
+            try { generatedHTML = buildSmartFallbackHTML(rawPrompt); } catch (error) { loader.classList.add("hidden"); placeholder.classList.remove("hidden"); btn.disabled=false; btn.classList.remove("opacity-60","cursor-not-allowed"); statusBadge.textContent="Önizleme yüklenemedi. Sayfayı yenileyip tekrar dene."; return; }
 
             loader.classList.add('hidden');
             iframe.classList.remove('hidden');
@@ -907,7 +908,7 @@
 
             btn.disabled = false;
             btn.classList.remove('opacity-60', 'cursor-not-allowed');
-            statusBadge.innerText = '✅ Yerel şablon örneği hazır';
+            statusBadge.innerText = '✅ Konuna uygun örnek site hazır';
             statusBadge.className = 'text-[10px] bg-emerald-500/20 text-emerald-300 px-3 py-1 rounded-full font-bold';
             playTone('success');
 
@@ -917,37 +918,7 @@
             }
         }
 
-        function buildSmartFallbackHTML(rawPrompt) {
-            const p = rawPrompt.toLowerCase();
-            let bg = '#0f172a', text = '#f8fafc', card = '#1e293b', accent = '#6366f1', accentText = '#ffffff';
-            if (p.includes('yeşil')) { bg = '#ecfdf5'; text = '#064e3b'; card = '#ffffff'; accent = '#10b981'; }
-            else if (p.includes('turuncu')) { bg = '#fff7ed'; text = '#7c2d12'; card = '#ffffff'; accent = '#f97316'; }
-            else if (p.includes('kırmızı')) { bg = '#fef2f2'; text = '#7f1d1d'; card = '#ffffff'; accent = '#ef4444'; }
-            else if (p.includes('mor')) { bg = '#2e1065'; text = '#f5f3ff'; card = '#4c1d95'; accent = '#c084fc'; accentText = '#1e1b4b'; }
-            else if (p.includes('pembe')) { bg = '#fdf2f8'; text = '#831843'; card = '#ffffff'; accent = '#ec4899'; }
-            else if (p.includes('sarı')) { bg = '#fefce8'; text = '#713f12'; card = '#ffffff'; accent = '#eab308'; accentText = '#1e293b'; }
-            else if (p.includes('beyaz') || p.includes('açık')) { bg = '#f8fafc'; text = '#1e293b'; card = '#ffffff'; accent = '#2563eb'; }
-
-            const escapeHTML = value => value.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-            const cleanTitle = escapeHTML(rawPrompt.split(/[.!?]/)[0].slice(0, 42) || "Özel Web Projem");
-            return `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><style>
-                body{margin:0;font-family:sans-serif;background:${bg};color:${text};padding:18px;text-align:center}
-                .nav{background:${accent};color:${accentText};padding:10px 16px;border-radius:12px;font-weight:bold;display:flex;justify-content:space-between;font-size:13px;margin-bottom:16px}
-                .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
-                .c{background:${card};padding:14px;border-radius:14px;box-shadow:0 4px 10px rgba(0,0,0,.08);font-size:12px}
-                button{background:${accent};color:${accentText};border:none;padding:10px 20px;border-radius:99px;font-weight:bold;cursor:pointer}
-            </style></head><body>
-                <div class="nav"><span>✨ ${cleanTitle}</span><span>Ana Sayfa • Keşfet</span></div>
-                <h2>${cleanTitle}</h2>
-                <p style="font-size:12px;opacity:.8">${escapeHTML(rawPrompt)}</p>
-                <div class="cards">
-                    <div class="c"><h3>🚀 Bölüm 1</h3><p>İstemine özel içerik kartı</p></div>
-                    <div class="c"><h3>🎨 Bölüm 2</h3><p>Seçtiğin renklere göre tasarlandı</p></div>
-                    <div class="c"><h3>⚡ Bölüm 3</h3><p>Etkileşimli web bileşeni</p></div>
-                </div>
-                <button onclick="this.innerText='🎉 Tıklandı! ('+(++window.c||(window.c=1))+')'">Etkileşim Butonu</button>
-            </body></html>`;
-        }
+        function buildSmartFallbackHTML(rawPrompt) { return window.WebMimari.render(window.WebMimari.fromPrompt(rawPrompt)); }
 
         // Adım 8: Final Quiz
         const quizQuestions = [
@@ -1026,8 +997,9 @@
             renderFinalQuiz();
         });
     </script>
-<script src="studio.js" defer></script>
-<script src="learning.js" defer></script>
+<script src="site-engine.js?v=5" defer></script>
+<script src="studio.js?v=5" defer></script>
+<script src="learning.js?v=5" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
 const $=id=>document.getElementById(id),theme=$('lab-theme'),input=$('free-prompt-input');
