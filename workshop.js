@@ -35,22 +35,24 @@
       ...design,
       order: Array.isArray(design.order) ? [...design.order] : [],
       cards: Array.isArray(design.cards) ? design.cards.filter(Array.isArray).map(card => [...card]) : [],
-      images: Array.isArray(design.images) ? design.images.filter(image => image && typeof image === 'object').map(image => ({...image})) : []
+      images: Array.isArray(design.images) ? design.images.filter(image => image && typeof image === 'object').map(image => ({...image, credit: image.credit === 'Kendi görselin' && String(image.src).startsWith('data:image/') ? 'Yüklediğin görsel' : image.credit})) : []
     };
   }
   function options() {
     if (!window.WebMimari) throw new Error('Site motoru yüklenemedi. Sayfayı yenileyip tekrar dene.');
     const raw = $('free-prompt-input').value.trim();
     const parsed = window.WebMimari.fromPrompt(raw);
+    const baseline = imported ? window.WebMimari.fromPrompt(imported.sourcePrompt) : null;
+    const changedTopic = baseline && parsed.topic && parsed.key === 'general' && parsed.topic.toLocaleLowerCase('tr-TR') !== baseline.topic.toLocaleLowerCase('tr-TR');
     let result = parsed;
     if (imported && raw === imported.sourcePrompt) {
       // The first handoff is the actual studio design, including its section order.
       result = copyDesign(imported);
-    } else if (imported && (imported.key === parsed.key || parsed.key === 'general')) {
+    } else if (imported && !changedTopic && (imported.key === parsed.key || parsed.key === 'general')) {
       // Preserve original work while applying the preferences changed in the prompt.
       const original = copyDesign(imported);
-      const baseline = window.WebMimari.fromPrompt(imported.sourcePrompt);
-      result = {...parsed, key: original.key, message: original.message, audience: original.audience, images: original.images};
+      result = {...parsed, key: original.key, audience: original.audience, images: original.images};
+      if (parsed.message === baseline.message) result.message = original.message;
       for (const id of ['title', 'theme', 'button']) {
         if (parsed[id] === baseline[id]) result[id] = original[id];
       }
@@ -205,6 +207,7 @@
     });
     document.querySelectorAll('[data-tip]').forEach(button => button.addEventListener('click', () => {
       if (!input.value.includes(button.dataset.tip)) input.value = (input.value.trim() + ' ' + button.dataset.tip).trim().slice(0, 1200);
+      if (button.dataset.tip === 'Sade bir düzen kullan.') $('free-layout').value = 'simple';
       refresh();
       input.focus();
     }));

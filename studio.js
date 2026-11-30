@@ -27,10 +27,21 @@ const imageBudget = 900000;
 let hydrated=false, built='', dragId=null, rewarded=false, desktopSeen=false, mobileSeen=false, dirty=true;
 let images=[], uploading=false, storageWarning=false, restoredReview=null, completed=false;
 
+function invalidateCompletion(){
+ completed=false;
+ if(typeof window.studioChanged==='function')window.studioChanged();
+}
 function resetChecks(){
  $('checks').querySelectorAll('input').forEach(x => { x.checked=false; });
  $('feedback').textContent='';
- completed=false;
+ invalidateCompletion();
+}
+function reviewChanged(){
+ if(completed&&(!$('reflection').value.trim()||!Array.from($('checks').querySelectorAll('input')).every(input=>input.checked))){
+  invalidateCompletion();
+  $('feedback').textContent='Kontrolün değişti. Listeni ve düşünceni tamamlayıp yeniden değerlendir.';
+ }
+ persist();
 }
 function markDirty(){
  if(!hydrated)return;
@@ -41,16 +52,16 @@ function markDirty(){
  resetChecks();
  $('status').textContent='Değişiklik var. Siteni güncelle.';
  prompt();
- if(typeof window.studioChanged==='function')window.studioChanged();
  persist();
 }
 function prompt(){
  const colors={blue:'mavi',green:'yeşil',purple:'mor',orange:'turuncu',space:'lacivert'};
  const topics={water:'su tasarrufu',books:'kütüphane ve kitaplar',animals:'hayvanları koruma',recycle:'geri dönüşüm',custom:'kendi projem',space:'uzay keşfi',robots:'robotik',game:'oyun kulübü',sport:'spor kulübü',art:'sanat atölyesi',food:'pizza'};
  const theme=colors[$('theme').value] || $('theme').value;
- const layout=$('layout')?.selectedOptions[0]?.textContent || 'Vitrin';
+ const layout={feature:'Vitrin',simple:'Sade',gallery:'Galeri düzeni'}[$('layout')?.value] || 'Vitrin';
  const excluded=parts.filter(p=>!p.on).map(p=>p.label+' olmasın').join('. ');
- $('prompt').textContent=$('audience').value+' için "'+$('title').value+'" başlıklı bir web sitesi tasarla. Konu: '+topics[$('topic').value]+'. Amaç: '+$('message').value+' Renk: '+theme+'. Düzen: '+layout+'. Bölümler: '+parts.filter(p=>p.on).map(p=>p.label).join(', ')+'. '+(excluded?excluded+'. ':'')+'"'+$('button').value+'" yazan buton kullan. Küçük ekranlara uyumlu olsun.';
+ const buttonInstruction=parts.some(part=>part.id==='button'&&part.on)?'"'+$('button').value+'" yazan buton kullan. ':'';
+ $('prompt').textContent=$('audience').value+' için "'+$('title').value+'" başlıklı bir web sitesi tasarla. Konu: '+topics[$('topic').value]+'. Amaç: '+$('message').value+' Renk: '+theme+'. Düzen: '+layout+'. Bölümler: '+parts.filter(p=>p.on).map(p=>p.label).join(', ')+'. '+(excluded?excluded+'. ':'')+buttonInstruction+'Küçük ekranlara uyumlu olsun.';
 }
 function move(from,to){
  if(from===to||from<0||to<0||to>=parts.length)return;
@@ -160,7 +171,9 @@ function view(mobile){
 function build(preserveReview=false){
  if(uploading){$('status').textContent='Görseller hazırlanıyor. Birazdan siteni güncelleyebilirsin.';return;}
  if(!$('title').value.trim()||!$('message').value.trim()||!parts.some(p=>p.on)){
+  dirty=true;$('export').disabled=true;invalidateCompletion();
   $('status').textContent='Başlık, amaç ve en az bir bölüm seç.';
+  persist();
   return;
  }
  try{
@@ -174,8 +187,9 @@ function build(preserveReview=false){
   $('status').textContent='Siten hazır! Galeriyi, kartları ve seçtiğin etkileşimleri iki ekran görünümünde dene.';
   persist();
  }catch(error){
-  dirty=true;$('export').disabled=true;
+  dirty=true;$('export').disabled=true;invalidateCompletion();
   $('status').textContent=error.message || 'Site oluşturulamadı. Sayfayı yenileyip tekrar dene.';
+  persist();
  }
 }
 function finish(){
@@ -242,7 +256,7 @@ async function prepareImage(file){
   let quality=.82,src=canvas.toDataURL('image/jpeg',quality);
   while(src.length>280000&&quality>.35){quality-=.12;src=canvas.toDataURL('image/jpeg',quality);}
   if(src.length>300000)throw new Error('Bu görsel yeterince küçültülemedi. Daha sade bir görsel seç.');
-  return {src,alt:'Projeye eklenen görsel',caption:'Kendi görselim',credit:'Kendi görselin'};
+  return {src,alt:'Projeye eklenen görsel',caption:'Yüklediğim görsel',credit:'Yüklediğin görsel'};
  }finally{URL.revokeObjectURL(objectURL);}
 }
 async function uploadImages(event){
@@ -308,12 +322,13 @@ function restore(){
   }
   if(Array.isArray(saved.images)){
    let size=0;
-   images=saved.images.slice(0,3).filter(validStoredImage).filter(image=>{size+=image.src.length;return size<=imageBudget;}).map((image,i)=>({src:image.src,alt:typeof image.alt==='string'?image.alt.slice(0,100):'Projeye eklenen görsel '+(i+1),caption:typeof image.caption==='string'?image.caption.slice(0,100):'Kendi görselim',credit:'Kendi görselin'}));
+   images=saved.images.slice(0,3).filter(validStoredImage).filter(image=>{size+=image.src.length;return size<=imageBudget;}).map((image,i)=>({src:image.src,alt:typeof image.alt==='string'?image.alt.slice(0,100):'Projeye eklenen görsel '+(i+1),caption:typeof image.caption==='string'?image.caption.slice(0,100):'Yüklediğim görsel',credit:'Yüklediğin görsel'}));
   }
   if(saved.review&&typeof saved.review==='object'&&!saved.review.dirty){
    restoredReview=saved.review;
-   desktopSeen=saved.review.desktopSeen===true;mobileSeen=saved.review.mobileSeen===true;completed=saved.review.completed===true;
+   desktopSeen=saved.review.desktopSeen===true;mobileSeen=saved.review.mobileSeen===true;
    if(Array.isArray(saved.review.checks))$('checks').querySelectorAll('input').forEach((input,i)=>{input.checked=saved.review.checks[i]===true;});
+   completed=saved.review.completed===true&&desktopSeen&&mobileSeen&&Boolean($('reflection').value.trim())&&Array.from($('checks').querySelectorAll('input')).every(input=>input.checked);
   }
  }catch(error){/* An invalid or unavailable saved draft must not block the editor. */}
 }
@@ -332,13 +347,13 @@ function init(){
  checks.forEach((text,i)=>{
   const label=document.createElement('label');label.className='flex gap-2 items-start';
   const input=document.createElement('input');input.type='checkbox';input.id='lab-check-'+i;
-  input.addEventListener('change',persist);
+  input.addEventListener('change',reviewChanged);
   label.append(input,document.createTextNode(text));$('checks').append(label);
  });
  loadTopicDefaults();restore();renderParts();renderImages();prompt();
  $('topic').addEventListener('change',selectTopic);
  ['title','audience','message','theme','button','layout'].forEach(id=>$(id)?.addEventListener('input',markDirty));
- $('reflection').addEventListener('input',persist);
+ $('reflection').addEventListener('input',reviewChanged);
  $('images')?.addEventListener('change',uploadImages);
  $('build').addEventListener('click',()=>build());
  $('desktop').addEventListener('click',()=>view(false));
@@ -347,6 +362,7 @@ function init(){
  $('export').addEventListener('click',download);
  hydrated=true;
  build(Boolean(restoredReview));
+ if(!completed)invalidateCompletion();
  if(completed)$('feedback').textContent='Tamamladığın tasarım bu sekmede saklandı. Yeni bir düzenleme yaparsan tekrar kontrol edebilirsin.';
  setImageStatus(images.length?images.length+'/3 görsel bu sekmeden geri yüklendi.':'Konuya uygun örnek görseller kullanılır. İstersen kendi fotoğraflarını ekleyebilirsin.');
 }

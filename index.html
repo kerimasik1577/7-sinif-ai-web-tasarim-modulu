@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prompt Mühendisi 7: Yapay Zeka ile Web Sitesi Tasarlama (80 Dk Planı)</title>
+    <title>AI Web Mimarı 7 · İstemle Web Tasarımı Atölyesi</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -17,12 +17,12 @@
                 extend: {
                     colors: {
                         brand: {
-                            purple: '#6C5CE7',
+                            purple: '#6d28d9',
                             yellow: '#FDCB6E',
-                            pink: '#FF7675',
-                            blue: '#0984E3',
-                            green: '#00B894',
-                            orange: '#E17055',
+                            pink: '#be185d',
+                            blue: '#0369a1',
+                            green: '#047857',
+                            orange: '#c2410c',
                             dark: '#2D3436'
                         }
                     },
@@ -74,21 +74,23 @@
 .work-ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.work-ideas button{border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:10px 6px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;overflow-wrap:anywhere}.work-ideas button span{font-size:30px}.work-ideas small{font-size:12px;font-weight:600}.work-count{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#52617a}.work-meter{background:#d6dbe8;border-radius:99px;overflow:hidden;height:10px}.work-meter div{background:linear-gradient(90deg,#7c3aed,#0f766e);height:100%;transition:width .2s}.work-criteria{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px;font-weight:700}.work-criteria span{color:#52617a}.work-criteria .text-emerald-600{color:#166534}.work-tips{display:flex;flex-wrap:wrap;gap:8px}.work-tips button{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 12px}.work-safe{background:#ecfdf5;color:#14532d;border:1px solid #bbf7d0;border-radius:14px;padding:14px;font-size:14px}.work-note summary span{float:right;font-size:12px;font-weight:600;color:#52617a}.work-note label{display:block;margin:10px 0 6px}.work-note button{margin-top:10px}.work-note p{font-size:14px;margin-top:8px}.work-nav{display:flex;justify-content:space-between;gap:12px}.work-stack label{font-size:14px}
 @media(max-width:850px){.work-grid{grid-template-columns:1fr}.work-hero-icon{display:none}.work-steps{grid-template-columns:repeat(2,1fr)}}@media(max-width:420px){.work-panel,.work-note{padding:14px}.work-ideas{grid-template-columns:1fr}.work-nav{flex-direction:column}.work-note summary span{float:none;display:block}.work-steps span{padding:8px;font-size:13px}}@media(prefers-reduced-motion:reduce){.workshop *{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="workshop.css?v=6">
+<link rel="stylesheet" href="workshop.css?v=7">
+<link rel="stylesheet" href="course.css?v=7">
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between">
 
+    <a class="skip-link" href="#main-content">Ders içeriğine geç</a>
     <!-- Top Gamification Navbar -->
     <header class="bg-white shadow-md sticky top-0 z-50 px-4 py-3 border-b-4 border-brand-blue">
         <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
             
             <!-- Logo & Brand -->
-            <div class="flex items-center space-x-3 cursor-pointer" onclick="goToStep(1)">
+            <div class="flex items-center space-x-3">
                 <div class="bg-gradient-to-tr from-brand-blue to-brand-purple text-white p-2.5 rounded-2xl shadow-lg transform hover:scale-105 transition">
-                    <i class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
+                    <i aria-hidden="true" class="fa-solid fa-wand-magic-sparkles text-2xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold text-brand-blue tracking-wide">AI WEB MİMARI 7</h1>
+                    <h1 class="text-xl font-bold text-brand-blue tracking-wide"><button type="button" onclick="goToStep(1)" aria-label="AI Web Mimarı 7: ilk bölüme dön">AI WEB MİMARI 7</button></h1>
                     <p class="text-xs text-slate-500 font-semibold">7. Sınıf BİL-TEK • Prompt ile Web Sitesi Tasarlama</p>
                 </div>
             </div>
@@ -96,20 +98,20 @@
             <!-- Gamification Status Bar -->
             <div class="app-status flex items-center space-x-4 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200 shadow-inner">
                 <div class="flex items-center space-x-1.5" title="Kazanılan Puan (XP)">
-                    <i class="fa-solid fa-star text-amber-400 text-xl animate-bounce"></i>
+                    <i aria-hidden="true" class="fa-solid fa-star text-amber-400 text-xl animate-bounce"></i>
                     <span id="user-points" class="font-heading text-lg font-bold text-slate-700">0</span>
                     <span class="text-xs text-slate-400 font-bold">XP</span>
                 </div>
                 <div class="h-6 w-px bg-slate-300"></div>
                 
-                <div class="flex items-center space-x-1.5" title="Ders Süresi">
-                    <i class="fa-regular fa-clock text-brand-blue text-lg"></i>
-                    <span class="font-heading text-sm font-bold text-slate-700">80 Dk (2 Ders)</span>
+                <div class="flex items-center space-x-1.5" title="Önerilen ders süresi: 80 dakika">
+                    <i aria-hidden="true" class="fa-regular fa-clock text-brand-blue text-lg"></i>
+                    <span class="font-heading text-sm font-bold text-slate-700">80 dk</span>
                 </div>
                 <div class="h-6 w-px bg-slate-300"></div>
                 
                 <div class="flex items-center space-x-1.5" title="Kazanılan Rozet">
-                    <i class="fa-solid fa-medal text-brand-pink text-xl"></i>
+                    <i aria-hidden="true" class="fa-solid fa-medal text-brand-pink text-xl"></i>
                     <span id="user-badges-count" class="font-heading text-lg font-bold text-slate-700">0</span>
                 </div>
                 <div class="h-6 w-px bg-slate-300"></div>
@@ -117,62 +119,63 @@
                 <div class="flex flex-col min-w-[110px]">
                     <div class="flex justify-between text-xs font-bold mb-0.5">
                         <span class="text-brand-blue">İlerleme</span>
-                        <span class="text-slate-400" id="level-percent">%12</span>
+                        <span class="text-slate-400" id="level-percent">%0</span>
                     </div>
                     <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
-                        <div id="level-bar" class="bg-gradient-to-r from-brand-blue to-brand-green h-2.5 rounded-full transition-all duration-500" style="width: 12%"></div>
+                        <div id="level-bar" class="bg-gradient-to-r from-brand-blue to-brand-green h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
             </div>
 
+            <button id="course-sound" type="button" onclick="toggleSound()" class="course-sound" aria-pressed="false" aria-label="Etkinlik seslerini aç veya kapat">Ses: kapalı</button>
             <!-- Teacher/Analytics Modal Button -->
             <div>
                 <button onclick="toggleAnalyticsModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-100 text-brand-blue hover:bg-blue-200 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-chart-pie"></i> Öğrenme raporum
+                    <i aria-hidden="true" class="fa-solid fa-chart-pie"></i> Öğrenme raporum
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Main Content Container -->
-    <main class="max-w-7xl mx-auto w-full p-4 md:p-6 flex-grow space-y-6">
+    <main id="main-content" tabindex="-1" class="max-w-7xl mx-auto w-full p-4 md:p-6 flex-grow space-y-6">
 
         <!-- GAGNE 9 STEP NAVIGATOR BAR (80 MINUTES) -->
-        <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <nav aria-label="Ders bölümleri" class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
             <div class="flex items-center space-x-2 min-w-max">
                 <button id="nav-btn-1" onclick="goToStep(1)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-blue text-white transition flex items-center gap-1">
-                    <span>1. 🔔 Dikkat Çekme (0-10 Dk)</span>
+                    <span>1. 🔔 Örnekleri Karşılaştır (0-7 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-2" onclick="goToStep(2)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition flex items-center gap-1">
-                    <span>2. 🎯 Hedef & Ön Bilgi (10-20 Dk)</span>
+                    <span>2. 🎯 Hedef & Ön Bilgi (7-15 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-3" onclick="goToStep(3)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition flex items-center gap-1">
-                    <span>3. 🧩 Prompt Formülü (20-35 Dk)</span>
+                    <span>3. 🧩 İstemin Dört Sorusu (15-25 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-4" onclick="goToStep(4)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition flex items-center gap-1">
-                    <span>4. 🧱 Prompt İnşa Et (35-45 Dk)</span>
+                    <span>4. 🧱 İstemini Düzenle (25-33 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-5" onclick="goToStep(5)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-900 transition flex items-center gap-1 shadow">
-                    <span>5. 🚀 Canlı AI Web Stüdyosu (45-60 Dk)</span>
+                    <span>5. 🚀 Web Tasarım Laboratuvarı (33-55 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-6" onclick="goToStep(6)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition flex items-center gap-1">
-                    <span>6. 🛠️ Prompt Tamircisi (60-65 Dk)</span>
+                    <span>6. 🛠️ Hatayı Düzelt (55-62 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-7" onclick="goToStep(7)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-pink-600 text-white transition flex items-center gap-1 shadow">
-                    <span>7. ✍️ Serbest Prompt & Web Üret (65-75 Dk)</span>
+                    <span>7. ✍️ Serbest Tasarım (62-72 Dk)</span>
                 </button>
-                <i class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
+                <i aria-hidden="true" class="fa-solid fa-chevron-right text-xs text-slate-300"></i>
                 <button id="nav-btn-8" onclick="goToStep(8)" class="nav-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 transition flex items-center gap-1">
-                    <span>8. 🏆 Quiz & Ödev (75-80 Dk)</span>
+                    <span>8. 🏆 Değerlendirme (72-80 Dk)</span>
                 </button>
             </div>
-        </div>
+        </nav>
 
         <!-- ========================================================================= -->
         <!-- ADIM 1: DİKKAT ÇEKME (0-10 DK) -->
@@ -181,11 +184,11 @@
             <div class="bg-gradient-to-r from-brand-blue via-indigo-600 to-brand-purple rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
                 <div class="relative z-10 max-w-3xl space-y-4">
                     <span class="bg-white/20 text-white text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider">
-                        <i class="fa-solid fa-sparkles text-amber-300 mr-1"></i> Gagne 1. Etkinlik • 00 - 10. Dakika
+                        <i aria-hidden="true" class="fa-solid fa-sparkles text-amber-300 mr-1"></i> Gagné 1. Etkinlik • 00 - 07. Dakika
                     </span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Yapay Zeka Seni Yanlış Anlarsa Ne Olur? 🤯</h2>
+                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">İstemindeki ayrıntılar tasarımı nasıl değiştirir?</h2>
                     <p class="text-blue-100 text-sm md:text-base leading-relaxed">
-                        Yapay zeka çok zekidir ama aklını okuyamaz! Ona sadece <em>"Bana bir oyun sitesi yap"</em> dersen ortaya çok sıradan bir şey çıkar. Ama ona doğru kelimelerle (<strong>Prompt / İstem</strong>) emir verirsen harikalar yaratır!
+                        Açık bir <strong>istem (prompt)</strong>, ne istediğini anlatmana yardımcı olur. Konuyu, hedef kitleyi ve gerekli özellikleri belirt; çıkan sonucu kontrol edip istemini geliştirebilirsin. Bu etkinlikte iki hazır tasarım örneğini karşılaştırıyoruz; gerçek bir yapay zekâ servisi kullanılmıyor.
                     </p>
                 </div>
                 <div class="absolute right-6 bottom-4 opacity-20 text-8xl animate-float hidden md:block">🤖</div>
@@ -194,15 +197,15 @@
             <!-- Kötü Prompt vs İyi Prompt Canlı Karşılaştırma -->
             <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 space-y-4">
                 <h3 class="font-bold text-slate-800 text-lg flex items-center gap-2">
-                    <i class="fa-solid fa-scale-balanced text-brand-blue"></i> Deney Zamanı: İki Farklı İstemle Site Oluştur
+                    <i aria-hidden="true" class="fa-solid fa-scale-balanced text-brand-blue"></i> İki istemi ve hazır tasarım örneklerini karşılaştır
                 </h3>
-                <p class="text-xs text-slate-500">Aşağıdaki iki butona sırayla tıkla ve sağdaki ekranda oluşan web sitesi farkını gözlemle!</p>
+                <p class="text-xs text-slate-500">İki düğmeye sırayla bas. Örnekler arasındaki farkı incele. Önizleme içindeki menü ve Keşfet yazısı, etkileşimsiz tasarım örnekleridir.</p>
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     <div class="md:col-span-5 space-y-3">
                         <button onclick="demoPrompt('bad')" class="w-full p-4 rounded-2xl border-2 border-rose-200 bg-rose-50/60 hover:bg-rose-100 text-left transition space-y-1">
                             <div class="flex justify-between items-center">
-                                <span class="text-xs font-extrabold text-rose-600 uppercase">❌ Zayıf / Eksik Prompt</span>
+                                <span class="text-xs font-extrabold text-rose-600 uppercase">Kısa istem</span>
                                 <span class="text-[10px] bg-rose-200 text-rose-800 px-2 py-0.5 rounded-full font-bold">Tıkla Dene</span>
                             </div>
                             <p class="font-mono text-xs text-slate-700 font-bold">"Bana bir uzay sitesi yap."</p>
@@ -210,7 +213,7 @@
 
                         <button onclick="demoPrompt('good')" class="w-full p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100 text-left transition space-y-1 shadow-sm">
                             <div class="flex justify-between items-center">
-                                <span class="text-xs font-extrabold text-emerald-700 uppercase">✅ Profesyonel / Detaylı Prompt</span>
+                                <span class="text-xs font-extrabold text-emerald-700 uppercase">Ayrıntıları belirtilmiş istem</span>
                                 <span class="text-[10px] bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full font-bold">+15 XP</span>
                             </div>
                             <p class="font-mono text-xs text-slate-700 font-bold">"7. sınıf öğrencileri için koyu lacivert temalı bir Güneş Sistemi web sitesi tasarla. Üstte menü, ortada gezegen kartları ve etkileşimli bir bilgi butonu olsun."</p>
@@ -225,16 +228,16 @@
                             <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
                             <span class="text-[10px] text-slate-400 font-mono ml-2">ai-onizleme.html</span>
                         </div>
-                        <div id="step1-preview" class="bg-white rounded-xl h-56 p-4 flex flex-col items-center justify-center text-center transition-all duration-300 overflow-hidden">
-                            <i class="fa-solid fa-desktop text-4xl text-slate-300 mb-2"></i>
-                            <p class="text-xs text-slate-400 font-bold">Soldaki istemlerden birine tıklayarak yapay zekanın ürettiği siteyi gör!</p>
+                        <div id="step1-preview" aria-live="polite" aria-label="Hazır tasarım örneği" class="bg-white rounded-xl h-56 p-4 flex flex-col items-center justify-center text-center transition-all duration-300 overflow-hidden">
+                            <i aria-hidden="true" class="fa-solid fa-desktop text-4xl text-slate-300 mb-2"></i>
+                            <p class="text-xs text-slate-400 font-bold">Bir istem seçerek ona eşlik eden hazır tasarım örneğini gör.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="flex justify-end pt-2">
                     <button onclick="goToStep(2)" class="bg-brand-blue text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-600 transition flex items-center gap-2 shadow">
-                        2. Adıma Geç: Hedef & Web Parçaları <i class="fa-solid fa-arrow-right"></i>
+                        2. Adıma Geç: Hedef & Web Parçaları <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
                     </button>
                 </div>
             </div>
@@ -246,7 +249,7 @@
         <section id="step-2" class="step-section hidden space-y-6"><div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 space-y-3"><p class="text-sm font-bold text-emerald-700">Öğrenme görevi 2/8 · Dijital okuryazarlık</p><h2 class="text-xl font-bold">Web sitesini keşfet</h2><p>Okul kütüphanesi sitesi için bir başlık, menü ve içerik bölümü düşün.</p><label for="maarif-note-2" class="block font-bold text-sm">Düşünceni kaydet (kişisel bilgi yazma)</label><textarea id="maarif-note-2" rows="2" maxlength="400" class="w-full border rounded-xl p-3" placeholder="Bir bölümün görevini yaz."></textarea><button type="button" onclick="saveMaarifNote(2)" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold">Kaydet</button><p id="maarif-status-2" role="status" class="text-sm"></p></div>
             <div class="bg-indigo-50 border-l-4 border-brand-purple p-5 rounded-2xl flex justify-between items-center flex-wrap gap-2">
                 <div>
-                    <span class="text-xs text-brand-purple font-bold uppercase tracking-wider">Gagne 2 & 3. Etkinlik • 10 - 20. Dakika</span>
+                    <span class="text-xs text-brand-purple font-bold uppercase tracking-wider">Gagné 2 & 3. Etkinlik • 07 - 15. Dakika</span>
                     <h3 class="font-bold text-slate-800 text-xl mt-1">Ders Kazanımları & Web Sitesinin Yapı Taşları</h3>
                 </div>
             </div>
@@ -255,24 +258,24 @@
                 <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
                     <div class="bg-blue-100 text-brand-blue w-10 h-10 rounded-xl flex items-center justify-center font-bold">1</div>
                     <h4 class="font-bold text-slate-800">Prompt Mühendisliği</h4>
-                    <p class="text-xs text-slate-500">Yapay zekaya net, anlaşılır ve yapılandırılmış tasarım komutları yazabilme.</p>
+                    <p class="text-xs text-slate-500">Amaç, hedef kitle ve gerekli özellikleri içeren açık bir tasarım istemi yazabilme.</p>
                 </div>
                 <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
                     <div class="bg-purple-100 text-brand-purple w-10 h-10 rounded-xl flex items-center justify-center font-bold">2</div>
                     <h4 class="font-bold text-slate-800">Web Arayüz Bileşenleri</h4>
-                    <p class="text-xs text-slate-500">Header (Üst Menü), Hero (Giriş Alanı), Kartlar ve Footer (Alt Bilgi) kavramlarını kullanma.</p>
+                    <p class="text-xs text-slate-500">Header (üst bilgi), menü (nav), hero (giriş alanı), kartlar ve footer (alt bilgi) kavramlarını ayırt etme.</p>
                 </div>
                 <div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm space-y-2">
                     <div class="bg-emerald-100 text-brand-green w-10 h-10 rounded-xl flex items-center justify-center font-bold">3</div>
                     <h4 class="font-bold text-slate-800">İterasyon (İyileştirme)</h4>
-                    <p class="text-xs text-slate-500">Üretilen web sitesindeki eksikleri ek komutlar vererek adım adım geliştirme.</p>
+                    <p class="text-xs text-slate-500">Bilgiyi kaynağından kontrol etme; siteyi bilgisayar ve telefon görünümünde deneyip bir eksikliği düzeltme.</p>
                 </div>
             </div>
 
             <!-- Ön Bilgi Mini Eşleştirme -->
             <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
                 <h4 class="font-bold text-slate-800 flex items-center gap-2">
-                    <i class="fa-solid fa-layer-group text-amber-500"></i> Hızlı Hatırlatma: Web Sitesi Bölümleri
+                    <i aria-hidden="true" class="fa-solid fa-layer-group text-amber-500"></i> Hızlı Hatırlatma: Web Sitesi Bölümleri
                 </h4>
                 <p class="text-xs text-slate-600">Yapay zekaya <em>"Sayfanın en üstünde logo ve menü linklerinin olduğu bir bölüm ekle"</em> demek istediğinde hangi web terimini kullanırsın?</p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -280,13 +283,13 @@
                     <button onclick="checkPriorStep2(false, this)" class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-rose-400 font-bold text-xs text-slate-700 transition">B) Footer (En Alt Kısım)</button>
                     <button onclick="checkPriorStep2(false, this)" class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-rose-400 font-bold text-xs text-slate-700 transition">C) Popup (Açılır Pencere)</button>
                 </div>
-                <div id="prior-fb-2" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+                <div id="prior-fb-2" role="status" aria-atomic="true" class="hidden p-3 rounded-xl text-xs font-bold"></div>
             </div>
 
             <div class="flex justify-between">
                 <button onclick="goToStep(1)" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-300 transition">Geri</button>
                 <button onclick="goToStep(3)" class="bg-brand-blue text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-600 transition flex items-center gap-2">
-                    3. Adım: Altın Prompt Formülü <i class="fa-solid fa-arrow-right"></i>
+                    3. Adım: İstemin için dört soru <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
         </section>
@@ -294,11 +297,11 @@
         <!-- ========================================================================= -->
         <!-- ADIM 3: KONU ANLATIMI - 4 ALTIN KURAL KARTLARI (20-35 DK) -->
         <!-- ========================================================================= -->
-        <section id="step-3" class="step-section hidden space-y-6"><div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 space-y-3"><p class="text-sm font-bold text-emerald-700">Öğrenme görevi 3/8 · Dijital güvenlik</p><h2 class="text-xl font-bold">Yapay zekâya kendini anlat</h2><p>Kime, ne için, nasıl bir site istediğini söyle. İsim, adres, telefon veya şifre paylaşma.</p><label for="maarif-note-3" class="block font-bold text-sm">Düşünceni kaydet (kişisel bilgi yazma)</label><textarea id="maarif-note-3" rows="2" maxlength="400" class="w-full border rounded-xl p-3" placeholder="Güvenli bir istem yaz."></textarea><button type="button" onclick="saveMaarifNote(3)" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold">Kaydet</button><p id="maarif-status-3" role="status" class="text-sm"></p></div>
+        <section id="step-3" class="step-section hidden space-y-6"><div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 space-y-3"><p class="text-sm font-bold text-emerald-700">Öğrenme görevi 3/8 · Dijital güvenlik</p><h2 class="text-xl font-bold">Yapmak istediğin siteyi anlat</h2><p>Kime, ne için, nasıl bir site istediğini söyle. İsim, adres, telefon veya şifre paylaşma.</p><label for="maarif-note-3" class="block font-bold text-sm">Düşünceni kaydet (kişisel bilgi yazma)</label><textarea id="maarif-note-3" rows="2" maxlength="400" class="w-full border rounded-xl p-3" placeholder="Güvenli bir istem yaz."></textarea><button type="button" onclick="saveMaarifNote(3)" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold">Kaydet</button><p id="maarif-status-3" role="status" class="text-sm"></p></div>
             <div class="bg-blue-50 border-l-4 border-brand-blue p-5 rounded-2xl flex justify-between items-center flex-wrap gap-2">
                 <div>
-                    <span class="text-xs text-brand-blue font-bold uppercase tracking-wider">Gagne 4. Etkinlik • 20 - 35. Dakika</span>
-                    <h3 class="font-bold text-slate-800 text-xl mt-1">Süper Web Sitesi Yaptıran 4 Altın Kural 🃏</h3>
+                    <span class="text-xs text-brand-blue font-bold uppercase tracking-wider">Gagné 4. Etkinlik • 15 - 25. Dakika</span>
+                    <h3 class="font-bold text-slate-800 text-xl mt-1">İstemin için dört yardımcı soru 🃏</h3>
                 </div>
                 <span class="text-xs font-bold text-brand-blue bg-white px-3 py-1 rounded-full shadow-sm">Kartlara Tıkla ve Çevir!</span>
             </div>
@@ -309,14 +312,14 @@
                     <div class="card-inner relative w-full h-full duration-500 transform-style-3d shadow-md rounded-3xl">
                         <div class="absolute w-full h-full bg-white border-2 border-purple-200 rounded-3xl p-5 flex flex-col justify-between items-center text-center backface-hidden">
                             <span class="bg-purple-100 text-brand-purple text-xs font-extrabold px-3 py-1 rounded-full">1. PARÇA</span>
-                            <i class="fa-solid fa-user-astronaut text-5xl text-brand-purple"></i>
-                            <h4 class="text-lg font-bold text-slate-800">ROL VER</h4>
+                            <i aria-hidden="true" class="fa-solid fa-user-astronaut text-5xl text-brand-purple"></i>
+                            <h4 class="text-lg font-bold text-slate-800">AMACINI BELİRT</h4>
                             <span class="text-[11px] text-slate-400 font-bold">Çevirmek için tıkla 🔄</span>
                         </div>
                         <div class="absolute w-full h-full bg-brand-purple text-white rounded-3xl p-5 flex flex-col justify-center items-center text-center rotate-y-180 backface-hidden space-y-2">
-                            <h4 class="font-bold text-base">Yapay Zekaya Kimlik Ver!</h4>
-                            <p class="text-xs text-purple-100">Ona hangi uzman gibi davranacağını söyle.</p>
-                            <div class="bg-white/20 p-2 rounded-xl font-mono text-[11px]">"Sen ödüllü bir web tasarımcısısın..."</div>
+                            <h4 class="font-bold text-base">Siten ne işe yarasın?</h4>
+                            <p class="text-xs text-purple-100">Ziyaretçinin ne öğrenmesini veya yapmasını istediğini açıkla.</p>
+                            <div class="bg-white/20 p-2 rounded-xl font-mono text-[11px]">"Amaç: Arkadaşlarıma hayvanları korumayı anlatmak."</div>
                         </div>
                     </div>
                 </div>
@@ -326,7 +329,7 @@
                     <div class="card-inner relative w-full h-full duration-500 transform-style-3d shadow-md rounded-3xl">
                         <div class="absolute w-full h-full bg-white border-2 border-blue-200 rounded-3xl p-5 flex flex-col justify-between items-center text-center backface-hidden">
                             <span class="bg-blue-100 text-brand-blue text-xs font-extrabold px-3 py-1 rounded-full">2. PARÇA</span>
-                            <i class="fa-solid fa-bullseye text-5xl text-brand-blue"></i>
+                            <i aria-hidden="true" class="fa-solid fa-bullseye text-5xl text-brand-blue"></i>
                             <h4 class="text-lg font-bold text-slate-800">KONU & KİTLE</h4>
                             <span class="text-[11px] text-slate-400 font-bold">Çevirmek için tıkla 🔄</span>
                         </div>
@@ -343,7 +346,7 @@
                     <div class="card-inner relative w-full h-full duration-500 transform-style-3d shadow-md rounded-3xl">
                         <div class="absolute w-full h-full bg-white border-2 border-amber-200 rounded-3xl p-5 flex flex-col justify-between items-center text-center backface-hidden">
                             <span class="bg-amber-100 text-amber-700 text-xs font-extrabold px-3 py-1 rounded-full">3. PARÇA</span>
-                            <i class="fa-solid fa-palette text-5xl text-amber-500"></i>
+                            <i aria-hidden="true" class="fa-solid fa-palette text-5xl text-amber-500"></i>
                             <h4 class="text-lg font-bold text-slate-800">RENK & STİL</h4>
                             <span class="text-[11px] text-slate-400 font-bold">Çevirmek için tıkla 🔄</span>
                         </div>
@@ -360,14 +363,14 @@
                     <div class="card-inner relative w-full h-full duration-500 transform-style-3d shadow-md rounded-3xl">
                         <div class="absolute w-full h-full bg-white border-2 border-emerald-200 rounded-3xl p-5 flex flex-col justify-between items-center text-center backface-hidden">
                             <span class="bg-emerald-100 text-brand-green text-xs font-extrabold px-3 py-1 rounded-full">4. PARÇA</span>
-                            <i class="fa-solid fa-puzzle-piece text-5xl text-brand-green"></i>
+                            <i aria-hidden="true" class="fa-solid fa-puzzle-piece text-5xl text-brand-green"></i>
                             <h4 class="text-lg font-bold text-slate-800">BÖLÜM & BUTON</h4>
                             <span class="text-[11px] text-slate-400 font-bold">Çevirmek için tıkla 🔄</span>
                         </div>
                         <div class="absolute w-full h-full bg-brand-green text-white rounded-3xl p-5 flex flex-col justify-center items-center text-center rotate-y-180 backface-hidden space-y-2">
                             <h4 class="font-bold text-base">İçinde Neler Olsun?</h4>
                             <p class="text-xs text-emerald-100">Butonları, kartları ve etkileşimleri listele.</p>
-                            <div class="bg-white/20 p-2 rounded-xl font-mono text-[11px]">"Üst menü, 3 bilgi kartı ve tıklanınca ses çıkaran 'Sahiplen' butonu olsun."</div>
+                            <div class="bg-white/20 p-2 rounded-xl font-mono text-[11px]">"Üst menü, 3 bilgi kartı ve destek sayacını artıran bir örnek buton olsun."</div>
                         </div>
                     </div>
                 </div>
@@ -376,7 +379,7 @@
             <div class="flex justify-between">
                 <button onclick="goToStep(2)" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-300 transition">Geri</button>
                 <button onclick="goToStep(4)" class="bg-brand-blue text-white px-6 py-3 rounded-2xl font-bold hover:bg-blue-600 transition flex items-center gap-2">
-                    4. Adım: Sürükle-Bırak Prompt İnşa Et <i class="fa-solid fa-arrow-right"></i>
+                    4. Adım: Sürükle-Bırak Prompt İnşa Et <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
         </section>
@@ -387,45 +390,45 @@
         <section id="step-4" class="step-section hidden space-y-6"><div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 space-y-3"><p class="text-sm font-bold text-emerald-700">Öğrenme görevi 4/8 · İş birliği ve iletişim</p><h2 class="text-xl font-bold">Kendi istemini oluştur</h2><p>Arkadaşınla istemi oku. Eksik bir ayrıntıyı bul ve birlikte düzelt.</p><label for="maarif-note-4" class="block font-bold text-sm">Düşünceni kaydet (kişisel bilgi yazma)</label><textarea id="maarif-note-4" rows="2" maxlength="400" class="w-full border rounded-xl p-3" placeholder="Eklediğin ayrıntıyı yaz."></textarea><button type="button" onclick="saveMaarifNote(4)" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold">Kaydet</button><p id="maarif-status-4" role="status" class="text-sm"></p></div>
             <div class="bg-amber-50 border-l-4 border-amber-400 p-5 rounded-2xl flex justify-between items-center flex-wrap gap-2">
                 <div>
-                    <span class="text-xs text-amber-700 font-bold uppercase tracking-wider">Gagne 5. Etkinlik • 35 - 45. Dakika</span>
-                    <h3 class="font-bold text-slate-800 text-xl mt-1">Prompt Bloklarını Doğru Sıraya Diz 🧱</h3>
+                    <span class="text-xs text-amber-700 font-bold uppercase tracking-wider">Gagné 5. Etkinlik • 25 - 33. Dakika</span>
+                    <h3 class="font-bold text-slate-800 text-xl mt-1">İstem parçalarını örnek düzene yerleştir 🧱</h3>
                 </div>
             </div>
 
             <div class="max-w-3xl mx-auto bg-white p-6 rounded-3xl shadow-md border border-slate-200 space-y-4">
                 <p class="text-xs text-slate-600 font-semibold">
-                    Görev: <strong>"Bilim Kurgu Kitap Kulübü"</strong> web sitesi için aşağıdaki karışık prompt cümlelerini <strong>Rol ➔ Konu ➔ Tasarım ➔ Bölümler</strong> sırasına göre sürükleyip düzenle!
+                    Görev: <strong>Bilim Kurgu Kitap Kulübü</strong> için cümleleri bu alıştırmanın <strong>Amaç ➔ Konu ve kitle ➔ Tasarım ➔ Bölümler</strong> düzenine yerleştir. Sürükleyebilir veya ok düğmelerini kullanabilirsin. <strong>İstemlerin tek bir zorunlu sırası yoktur.</strong> Açık bilgi vermek ve sonucu denemek önemlidir.
                 </p>
 
                 <ul id="prompt-sort-list" class="space-y-3">
                     <li draggable="true" data-order="3" class="prompt-sort-item bg-amber-50 border-2 border-amber-300 p-4 rounded-2xl cursor-grab flex items-center justify-between text-xs font-bold text-slate-800">
-                        <span><i class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "Arka planı uzay siyahı, yazıları neon mavi ve modern görünümlü tasarla."</span>
+                        <span><i aria-hidden="true" class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "Arka planı koyu lacivert, yazıları açık renkli ve rahat okunur tasarla."</span>
                         <span class="bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg text-[10px]">Renk & Stil</span>
                     </li>
                     <li draggable="true" data-order="1" class="prompt-sort-item bg-purple-50 border-2 border-purple-300 p-4 rounded-2xl cursor-grab flex items-center justify-between text-xs font-bold text-slate-800">
-                        <span><i class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "Sen yaratıcı bir arayüz (UI) tasarımcısı ve web geliştiricisisin."</span>
-                        <span class="bg-purple-200 text-purple-900 px-2.5 py-1 rounded-lg text-[10px]">Rol</span>
+                        <span><i aria-hidden="true" class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "Amaç: Arkadaşlarımın bilim kurgu kitaplarını keşfetmesini sağlamak."</span>
+                        <span class="bg-purple-200 text-purple-900 px-2.5 py-1 rounded-lg text-[10px]">Amaç</span>
                     </li>
                     <li draggable="true" data-order="4" class="prompt-sort-item bg-emerald-50 border-2 border-emerald-300 p-4 rounded-2xl cursor-grab flex items-center justify-between text-xs font-bold text-slate-800">
-                        <span><i class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "Sayfada en sevilen 3 kitap kartı ve 'Kulübe Katıl' butonu yer alsın."</span>
+                        <span><i aria-hidden="true" class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "Sayfada en sevilen 3 kitap kartı ve 'Kulübe Katıl' butonu yer alsın."</span>
                         <span class="bg-emerald-200 text-emerald-900 px-2.5 py-1 rounded-lg text-[10px]">Bölümler</span>
                     </li>
                     <li draggable="true" data-order="2" class="prompt-sort-item bg-blue-50 border-2 border-blue-300 p-4 rounded-2xl cursor-grab flex items-center justify-between text-xs font-bold text-slate-800">
-                        <span><i class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "7. sınıf öğrencileri için bir Bilim Kurgu Kitap Kulübü web sitesi yap."</span>
+                        <span><i aria-hidden="true" class="fa-solid fa-grip-vertical text-slate-400 mr-2"></i> "7. sınıf öğrencileri için bir Bilim Kurgu Kitap Kulübü web sitesi yap."</span>
                         <span class="bg-blue-200 text-blue-900 px-2.5 py-1 rounded-lg text-[10px]">Konu & Kitle</span>
                     </li>
                 </ul>
 
                 <button onclick="verifyPromptOrder()" class="w-full bg-brand-green text-white font-bold py-3.5 rounded-2xl hover:bg-emerald-600 transition shadow-md flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-check-circle"></i> Prompt Sıralamasını Kontrol Et (+25 XP)
+                    <i aria-hidden="true" class="fa-solid fa-check-circle"></i> Örnek Düzeni Kontrol Et (+25 XP)
                 </button>
-                <div id="sort-feedback" class="hidden p-4 rounded-2xl text-xs font-bold"></div>
+                <div id="sort-feedback" role="status" aria-atomic="true" class="hidden p-4 rounded-2xl text-xs font-bold"></div>
             </div>
 
             <div class="flex justify-between">
                 <button onclick="goToStep(3)" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-300 transition">Geri</button>
                 <button onclick="goToStep(5)" class="bg-amber-500 text-slate-900 px-6 py-3 rounded-2xl font-bold hover:bg-amber-400 transition flex items-center gap-2 shadow">
-                    5. Adım: Canlı AI Web Stüdyosu 🚀 <i class="fa-solid fa-arrow-right"></i>
+                    5. Adım: Web Tasarım Laboratuvarı 🚀 <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
         </section>
@@ -433,7 +436,7 @@
         <!-- ========================================================================= -->
         <!-- ADIM 5: CANLI AI WEB TASARIM STÜDYOSU (45-60 DK) -->
         <!-- ========================================================================= -->
-        <section id="step-5" class="step-section hidden space-y-6 workshop workshop-five"><div class="work-hero"><div><div class="work-eyebrow">ATÖLYE 5 / 8 <span>• 15 dakika</span></div><h2>Web Tasarım Laboratuvarı</h2><p>Bir ihtiyacı seç. Kendi siteni oluştur, dene ve geliştir.</p></div><div class="work-hero-icon" aria-hidden="true">🖥️</div></div>
+        <section id="step-5" class="step-section hidden space-y-6 workshop workshop-five"><div class="work-hero"><div><div class="work-eyebrow">ATÖLYE 5 / 8 <span>• önerilen 22 dakika</span></div><h2>Web Tasarım Laboratuvarı</h2><p>Bir ihtiyacı seç. Başlık, bilgi kartları ve bir etkileşim oluştur; bilgisayar ve telefon görünümünde dene. Galeri, fotoğraf ve mini oyunlar ek çalışmadır.</p></div><div class="work-hero-icon" aria-hidden="true">🖥️</div></div>
 <div class="work-steps"><span><b>1</b> Planla</span><span><b>2</b> Tasarla</span><span><b>3</b> Dene</span><span><b>4</b> Geliştir</span></div>
 <div id="design-lab" class="work-grid"><div class="work-controls">
 <div class="work-panel"><div class="work-heading"><span>01</span><div><h3>Fikrini şekillendir</h3><p>Hazır bir konu seç veya kendi fikrini kullan.</p></div></div>
@@ -446,7 +449,7 @@
 <div class="work-swatches" role="group" aria-label="Renk teması seç"><button type="button" data-theme="blue" style="--swatch:#174ea6" aria-label="Deniz mavisi" aria-pressed="true"></button><button type="button" data-theme="green" style="--swatch:#166534" aria-label="Doğa yeşili" aria-pressed="false"></button><button type="button" data-theme="purple" style="--swatch:#6b21a8" aria-label="Mor" aria-pressed="false"></button><button type="button" data-theme="orange" style="--swatch:#9a3412" aria-label="Sıcak turuncu" aria-pressed="false"></button></div>
 <div class="work-field"><label for="lab-layout">Sayfa düzeni</label><select id="lab-layout"><option value="feature">Vitrin · güçlü açılış</option><option value="simple">Sade · içeriğe odaklan</option><option value="gallery">Galeri · görseller önde</option></select></div><h4>Sayfa bölümleri</h4><p class="work-hint">Sürükle veya taşıma düğmeleriyle sırayı değiştir. İşaretli parçalar sitende görünür.</p><div id="lab-parts" class="work-stack"></div>
 <details class="work-details"><summary>✏️ Bilgi kartlarımı düzenle</summary><div id="lab-cards" class="work-stack"></div></details>
-<details class="work-details"><summary>Fotoğraflarımı ekle</summary><p class="work-hint">En fazla 3 fotoğraf, her biri en fazla 3 MB. PNG, JPG veya WebP seç. Kendi çektiğin veya kullanma iznin olan görselleri kullan.</p><label for="lab-images">Galerime fotoğraf seç</label><input id="lab-images" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="lab-images-status"><div id="lab-images-list" class="work-stack"></div><p id="lab-images-status" class="work-hint" role="status">Kendi fotoğrafını eklemezsen konuya uygun örnek görseller kullanılır.</p></details>
+<details class="work-details"><summary>Fotoğraflarımı ekle</summary><p class="work-hint">En fazla 3 fotoğraf, her biri en fazla 3 MB. PNG, JPG veya WebP seç. Kendi çektiğin veya kullanma iznin olan görselleri kullan. İzin ve lisans koşullarını kontrol et; gerekiyorsa görsel açıklamasına eser sahibini ve kaynağı yaz.</p><label for="lab-images">Galerime fotoğraf seç</label><input id="lab-images" type="file" accept="image/png,image/jpeg,image/webp" multiple aria-describedby="lab-images-status"><div id="lab-images-list" class="work-stack"></div><p id="lab-images-status" class="work-hint" role="status">Kendi fotoğrafını eklemezsen konuya uygun örnek görseller kullanılır.</p></details>
 <div class="work-field"><label for="lab-button">Etkileşim düğmesinin yazısı</label><input id="lab-button" value="Ben de destekliyorum" maxlength="50"></div>
 <div class="work-prompt"><h4>💬 Tasarımından oluşan örnek istem</h4><p id="lab-prompt"></p></div><button id="lab-build" type="button" class="work-primary work-full">✨ Sitemi oluştur / güncelle</button></div></div>
 <div class="work-output"><div class="work-panel"><div class="work-heading"><span>03</span><div><h3>Canlı önizleme</h3><p>İki ekran boyutunu da dene.</p></div></div><div class="work-device"><button id="lab-desktop" type="button" aria-pressed="true">▣ Bilgisayar</button><button id="lab-mobile" type="button" aria-pressed="false">▯ Telefon</button></div><div class="work-browser"><div class="work-browser-bar"><i></i><i></i><i></i><span>Öğrenci sitesi · Yerel önizleme</span></div><div class="work-frame"><iframe id="lab-preview" title="Öğrenci web sitesi önizlemesi" sandbox="allow-scripts allow-popups" style="width:100%;height:450px;background:white;border:0;border-radius:12px"></iframe></div></div><p id="lab-status" role="status" class="work-status"></p><button id="lab-export" type="button" disabled class="work-secondary work-full">HTML dosyamı indir</button></div>
@@ -459,7 +462,7 @@
         <section id="step-6" class="step-section hidden space-y-6"><div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 space-y-3"><p class="text-sm font-bold text-emerald-700">Öğrenme görevi 6/8 · Test etme ve problem çözme</p><h2 class="text-xl font-bold">Hatayı bul ve iyileştir</h2><p>Telefon ekranında yazılar okunuyor mu? Renkler yeterince belirgin mi? Bir düzeltme öner.</p><label for="maarif-note-6" class="block font-bold text-sm">Düşünceni kaydet (kişisel bilgi yazma)</label><textarea id="maarif-note-6" rows="2" maxlength="400" class="w-full border rounded-xl p-3" placeholder="Düzeltmeni yaz."></textarea><button type="button" onclick="saveMaarifNote(6)" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold">Kaydet</button><p id="maarif-status-6" role="status" class="text-sm"></p></div>
             <div class="bg-pink-50 border-l-4 border-brand-pink p-5 rounded-2xl flex justify-between items-center flex-wrap gap-2">
                 <div>
-                    <span class="text-xs text-brand-pink font-bold uppercase tracking-wider">Gagne 6. Etkinlik (İleri) • 60 - 65. Dakika</span>
+                    <span class="text-xs text-brand-pink font-bold uppercase tracking-wider">Gagné 6. Etkinlik (İleri) • 55 - 62. Dakika</span>
                     <h3 class="font-bold text-slate-800 text-xl mt-1">Prompt Tamircisi: Eksik Siteyi Komutla Düzelt! 🔧</h3>
                 </div>
             </div>
@@ -479,14 +482,14 @@
                             B) "Tasarımı koru ancak kontrastı artırmak için tüm başlıkları parlak beyaz, paragrafları açık gri yap."
                         </button>
                     </div>
-                    <div id="debug-fb-1" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+                    <div id="debug-fb-1" role="status" aria-atomic="true" class="hidden p-3 rounded-xl text-xs font-bold"></div>
                 </div>
 
                 <!-- Vaka 2 -->
                 <div class="bg-white p-6 rounded-3xl shadow-md border border-slate-200 space-y-4">
                     <span class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full">Vaka #2: Telefonda Bozuk Görünüm</span>
                     <p class="text-xs text-slate-600">
-                        Oluşturduğun web sitesi bilgisayarda harika görünüyor ama cep telefonundan açınca kutular ekrandan taşıyor. Yapay zekaya hangi sihirli web kavramını söylemelisin?
+                        Oluşturduğun web sitesi bilgisayarda harika görünüyor ama cep telefonundan açınca kutular ekrandan taşıyor. Telefonda taşmayı gidermek için hangi düzeltme isteği daha uygundur?
                     </p>
                     <div class="space-y-2">
                         <button onclick="checkDebugCase(2, true, this)" class="w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-emerald-50 text-xs font-semibold">
@@ -496,14 +499,14 @@
                             B) "Sitenin arka plan rengini kırmızıya çevir."
                         </button>
                     </div>
-                    <div id="debug-fb-2" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+                    <div id="debug-fb-2" role="status" aria-atomic="true" class="hidden p-3 rounded-xl text-xs font-bold"></div>
                 </div>
             </div>
 
             <div class="flex justify-between">
                 <button onclick="goToStep(5)" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-300 transition">Geri</button>
                 <button onclick="goToStep(7)" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-2xl font-bold hover:opacity-95 transition flex items-center gap-2 shadow-lg">
-                    7. Adım: Kendi Promptunla Site Üret ✍️ <i class="fa-solid fa-arrow-right"></i>
+                    7. Adım: Kendi Promptunla Site Üret ✍️ <i aria-hidden="true" class="fa-solid fa-arrow-right"></i>
                 </button>
             </div>
         </section>
@@ -537,7 +540,7 @@
         </div><button id="free-add-all" type="button" class="work-secondary work-full">Üç özelliği de ekle</button></fieldset>
         <div class="work-field"><label for="free-layout">Sayfa düzeni</label><select id="free-layout"><option value="auto">İstemime göre seç</option><option value="feature">Vitrin · güçlü açılış</option><option value="simple">Sade · içeriğe odaklan</option><option value="gallery">Galeri · görseller önde</option></select></div>
         <div class="work-design-summary"><strong>Oluşturulacak tasarım</strong><p id="free-design-summary" role="status"></p></div>
-        <details class="work-details"><summary>İstemimi kontrol et</summary><div class="work-prompt"><div class="work-count"><h4>İstem kontrolü</h4><strong id="custom-prompt-score-badge">İstem Gücü: %0</strong></div><p id="prompt-quality-label">Yazmaya başla...</p><div class="work-meter"><div id="prompt-quality-bar" style="width:0%"></div></div><div class="work-criteria"><span id="crit-role">Rol / Kimlik</span><span id="crit-topic">Konu / Başlık</span><span id="crit-color">Renk / Tema</span><span id="crit-comp">Sayfa bölümleri</span></div><p class="work-hint">Anahtar kelimeleri kontrol eder; tek başına istemin kalitesini ölçmez.</p></div></details>
+        <details class="work-details"><summary>İstemimi kontrol et</summary><div class="work-prompt"><div class="work-count"><h4>İstem kontrolü</h4><strong id="custom-prompt-score-badge">Bulunan ayrıntılar: 0/4</strong></div><p id="prompt-quality-label">Yazmaya başla...</p><div class="work-meter"><div id="prompt-quality-bar" style="width:0%"></div></div><div class="work-criteria"><span id="crit-role">Amaç</span><span id="crit-topic">Konu ve hedef kitle</span><span id="crit-color">Renk / görünüm</span><span id="crit-comp">Sayfa bölümleri</span></div><p class="work-hint">Bu kontrol bazı anahtar sözcükleri tanır; isteminin doğruluğunu, açıklığını veya uygunluğunu değerlendirmez. Rol tanımlamak zorunlu değildir.</p></div></details>
         <button id="build-free-site-btn" type="button" onclick="buildCustomFreeWebsite()" class="work-primary work-full">Tasarımımı oluştur</button><p id="free-save-status" class="work-hint" role="status">Çalışman bu tarayıcı oturumunda saklanır.</p>
       </div>
     </div>
@@ -565,8 +568,8 @@
         <section id="step-8" class="step-section hidden space-y-6"><div class="bg-white border-2 border-emerald-200 rounded-2xl p-5 space-y-3"><p class="text-sm font-bold text-emerald-700">Öğrenme görevi 8/8 · Öz değerlendirme ve akran dönütü</p><h2 class="text-xl font-bold">Ürünümü değerlendiriyorum</h2><p>Arkadaşına siteni göster. Bir güçlü yön ve bir geliştirme önerisi al.</p><label for="maarif-note-8" class="block font-bold text-sm">Düşünceni kaydet (kişisel bilgi yazma)</label><textarea id="maarif-note-8" rows="2" maxlength="400" class="w-full border rounded-xl p-3" placeholder="Bir sonraki adımını yaz."></textarea><button type="button" onclick="saveMaarifNote(8)" class="bg-emerald-700 text-white rounded-xl px-4 py-2 font-bold">Kaydet</button><p id="maarif-status-8" role="status" class="text-sm"></p></div>
             <div class="bg-emerald-50 border-l-4 border-brand-green p-5 rounded-2xl flex justify-between items-center flex-wrap gap-2">
                 <div>
-                    <span class="text-xs text-brand-green font-bold uppercase tracking-wider">Gagne 7, 8 & 9. Etkinlik • 75 - 80. Dakika</span>
-                    <h3 class="font-bold text-slate-800 text-xl mt-1">Final Değerlendirme Quizi & Ev Görevi 🏆</h3>
+                    <span class="text-xs text-brand-green font-bold uppercase tracking-wider">Gagné 7, 8 & 9. Etkinlik • 72 - 80. Dakika</span>
+                    <h3 class="font-bold text-slate-800 text-xl mt-1">Öğrenme kontrolü ve yeni tasarım görevi 🏆</h3>
                 </div>
             </div>
 
@@ -574,9 +577,9 @@
                 <!-- Final Quiz -->
                 <div class="lg:col-span-7 bg-white p-6 rounded-3xl shadow-md border border-slate-200 space-y-4">
                     <h4 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <i class="fa-solid fa-clipboard-question text-brand-blue"></i> 5 Soruluk Öğrenme Kontrolü
+                        <i aria-hidden="true" class="fa-solid fa-clipboard-question text-brand-blue"></i> 5 Soruluk Öğrenme Kontrolü
                     </h4>
-                    <div id="final-quiz-list" class="space-y-4"></div>
+                    <p class="text-sm text-slate-600">Her yanıtın açıklamasını oku. Yanlış yanıtladığın soruyu yeniden deneyebilirsin; raporda ilk denemen ve güncel sonucun ayrı görünür.</p><div id="final-quiz-list" class="space-y-4"></div>
                 </div>
 
                 <!-- Ev Görevi / Transfer -->
@@ -585,15 +588,15 @@
                         <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">🏠 Ev Görevi (Transfer)</span>
                         <h4 class="font-bold text-slate-800 text-base">Kendi Hayalindeki Web Sitesi Promptunu Yaz</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Evde bu stüdyoda yeni bir tasarım oluşturmak için <strong>Rol + Konu + Renk + Bölümler</strong> formülüyle kendi istemini yaz:
+                            Sitenin amacını, kimler için olduğunu ve gerekli bölümlerini anlat. İstersen görünüm tercihlerini ekle. Taslağı derste başlatıp evde geliştirebilirsin.
                         </p>
-                        <textarea id="homework-prompt-input" rows="5" placeholder="Örn: Sen uzman bir web tasarımcısısın. 7. sınıf öğrencileri için açık mavi ve beyaz renkli, satranç taktikleri öğreten bir kulüp sitesi tasarla..." class="w-full p-3 rounded-2xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-brand-blue"></textarea>
+                        <label for="homework-prompt-input" class="block font-bold">Yeni site istemim</label><textarea id="homework-prompt-input" maxlength="12000" rows="5" placeholder="Örn: Arkadaşlarımın kitap seçmesine yardımcı olacak bir kulüp sitesi tasarla. Açık zemin, okunaklı yazılar, üç kitap kartı ve bir destek sayacı olsun." class="w-full p-3 rounded-2xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-brand-blue"></textarea>
                     </div>
                     <div class="space-y-2">
                         <button onclick="submitHomeworkPrompt()" class="w-full bg-brand-purple text-white font-bold py-3 rounded-2xl hover:bg-indigo-700 transition text-xs shadow">
-                            Ödevi Kaydet ve Rozeti Kazan (+40 XP)
-                        </button>
-                        <div id="hw-feedback" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+                            Çalışmamı tamamla (+40 XP)
+                        </button><p class="text-sm text-slate-600">Tamamlama rozeti: 8 kaydedilmiş görev notu, bitirilmiş stüdyo kontrolü, öğrenme kontrolünde 5 doğru yanıt ve en az 25 karakterlik kendi istemin. Rozet, ürününün kalite notu değildir.</p>
+                        <div id="hw-feedback" role="status" aria-atomic="true" class="hidden p-3 rounded-xl text-xs font-bold"></div>
                     </div>
                 </div>
             </div>
@@ -601,7 +604,7 @@
             <div class="flex justify-between">
                 <button onclick="goToStep(7)" class="bg-slate-200 text-slate-700 px-6 py-3 rounded-2xl font-bold hover:bg-slate-300 transition">Geri</button>
                 <button onclick="toggleAnalyticsModal()" class="bg-brand-green text-white px-6 py-3 rounded-2xl font-bold hover:bg-emerald-600 transition flex items-center gap-2 shadow">
-                    <i class="fa-solid fa-award"></i> Ders Sonu Raporunu Aç
+                    <i aria-hidden="true" class="fa-solid fa-award"></i> Ders Sonu Raporunu Aç
                 </button>
             </div>
         </section>
@@ -609,17 +612,17 @@
     </main>
 
     <!-- BÖTE Öğrenme Analitiği Modalı -->
-    <div id="analytics-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <dialog id="analytics-modal" aria-labelledby="analytics-title" class="course-dialog">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-5 shadow-2xl">
             <div class="flex justify-between items-center border-b pb-3">
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-graduation-cap text-2xl text-brand-blue"></i>
+                    <i aria-hidden="true" class="fa-solid fa-graduation-cap text-2xl text-brand-blue"></i>
                     <div>
-                        <h3 class="text-lg font-bold text-slate-800">7. Sınıf AI Web Tasarımı • Ders Analitiği</h3>
-                        <p class="text-xs text-slate-400">Gagne'nin 9 Öğretim Etkinliği (80 Dakikalık Plan)</p>
+                        <h2 id="analytics-title" class="text-lg font-bold text-slate-800">Öğrenme raporum</h2>
+                        <p class="text-xs text-slate-400">Görev ve deneme kaydı · not veya yeterlik belgesi değildir</p>
                     </div>
                 </div>
-                <button onclick="toggleAnalyticsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+                <button id="analytics-close" type="button" onclick="toggleAnalyticsModal()" aria-label="Raporu kapat" class="text-slate-600 hover:text-slate-700 text-xl font-bold">✕</button>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div class="bg-blue-50 p-3.5 rounded-2xl">
@@ -628,11 +631,11 @@
                 </div>
                 <div class="bg-purple-50 p-3.5 rounded-2xl">
                     <span class="text-xs text-slate-500 font-bold">Tamamlanan Görev</span>
-                    <h4 id="modal-steps" class="text-xl font-bold text-brand-purple">1 / 8</h4>
+                    <h4 id="modal-steps" class="text-xl font-bold text-brand-purple">0 / 8</h4>
                 </div>
                 <div class="bg-emerald-50 p-3.5 rounded-2xl">
-                    <span class="text-xs text-slate-500 font-bold">Quiz Başarısı</span>
-                    <h4 id="modal-quiz" class="text-xl font-bold text-brand-green">%0</h4>
+                    <span class="text-xs text-slate-500 font-bold">Güncel doğru yanıt</span>
+                    <h4 id="modal-quiz" class="text-xl font-bold text-brand-green">0 / 5</h4>
                 </div>
                 <div class="bg-amber-50 p-3.5 rounded-2xl">
                     <span class="text-xs text-slate-500 font-bold">Rozet</span>
@@ -640,15 +643,25 @@
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs text-slate-500">
-        <p>© 2026 Bilişim Teknolojileri ve Yazılım • 7. Sınıf Yapay Zeka & Prompt Mühendisliği Modülü</p>
+        <p>© 2026 Bilişim Teknolojileri ve Yazılım • 7. Sınıf İstemle Web Tasarımı</p>
+    <p class="mt-2"><a href="https://github.com/kerimasik1577/7-sinif-ai-web-tasarim-modulu/blob/main/docs/OGRETMEN_REHBERI.md" target="_blank" rel="noopener noreferrer" class="underline">Öğretmen rehberi ve bilgi kaynakları (yeni sekme)</a></p>
     </footer>
 
     <script>
         let audioCtx;
+        let soundEnabled = false;
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const button = document.getElementById('course-sound');
+            button.setAttribute('aria-pressed', String(soundEnabled));
+            button.textContent = soundEnabled ? 'Ses: açık' : 'Ses: kapalı';
+            if (soundEnabled) playTone('click');
+        }
         function playTone(type) {
+            if (!soundEnabled) return;
             try {
                 if (!audioCtx) { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; audioCtx = new Audio(); } if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
                 const osc = audioCtx.createOscillator();
@@ -700,32 +713,33 @@
             document.getElementById('modal-xp').innerText = `${state.xp} XP`;
         }
 
-        function goToStep(stepNum) {
-            document.querySelectorAll('.step-section').forEach(s => s.classList.add('hidden'));
+        function goToStep(stepNum, options = {}) {
             const target = document.getElementById(`step-${stepNum}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.nav-pill').forEach(btn => {
-                btn.classList.remove('bg-brand-blue', 'text-white', 'ring-2', 'ring-offset-1', 'ring-brand-blue');
-                if (btn.id !== 'nav-btn-5' && btn.id !== 'nav-btn-7') {
-                    btn.classList.add('bg-slate-100', 'text-slate-600');
+            if (!target || !Number.isInteger(stepNum) || stepNum < 1 || stepNum > 8) return;
+            document.querySelectorAll('.step-section').forEach(section => section.classList.toggle('hidden', section !== target));
+            document.querySelectorAll('.nav-pill').forEach(button => {
+                const active = button.id === `nav-btn-${stepNum}`;
+                button.setAttribute('aria-current', active ? 'step' : 'false');
+                button.classList.remove('bg-brand-blue', 'text-white', 'ring-2', 'ring-offset-1', 'ring-brand-blue');
+                if (button.id !== 'nav-btn-5' && button.id !== 'nav-btn-7') {
+                    button.classList.toggle('bg-slate-100', !active);
+                    button.classList.toggle('text-slate-600', !active);
+                    if (active) button.classList.add('bg-brand-blue', 'text-white');
+                } else {
+                    if (button.id === 'nav-btn-7') button.classList.add('text-white');
+                    if (active) button.classList.add('ring-2', 'ring-offset-1', 'ring-brand-blue');
                 }
             });
-            const activeBtn = document.getElementById(`nav-btn-${stepNum}`);
-            if (activeBtn) {
-                activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
-                if (stepNum !== 5 && stepNum !== 7) activeBtn.classList.add('bg-brand-blue', 'text-white');
-                else activeBtn.classList.add('ring-2', 'ring-offset-1', 'ring-brand-blue');
-            }
-
             state.visitedSteps.add(stepNum);
-            const pct = Math.round((state.visitedSteps.size / 8) * 100);
-            document.getElementById('level-bar').style.width = `${pct}%`;
-            document.getElementById('level-percent').innerText = `%${pct}`;
-            document.getElementById('modal-steps').innerText = `${state.visitedSteps.size} / 8`;
-
-            playTone('click');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (options.focus !== false) {
+                const heading = target.querySelector('h2, h3');
+                if (heading) { heading.tabIndex = -1; heading.focus({preventScroll:true}); }
+                playTone('click');
+                const header = document.querySelector('body > header');
+                const offset = header && getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().height + 16 : 16;
+                const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                window.scrollTo({top:Math.max(0, top), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+            }
         }
 
         // Adım 1: Kötü vs İyi Prompt Demosu
@@ -739,7 +753,7 @@
                             <h1 class="text-lg underline">uzay sitesi</h1>
                             <p class="text-xs mt-2">uzay çok büyüktür. gezegenler vardır. bitti.</p>
                         </div>
-                        <span class="text-[10px] text-red-600 font-sans font-bold">⚠️ Eksik komut yüzünden renksiz, menüsüz ve sıkıcı bir sayfa oluştu!</span>
+                        <span class="text-[10px] text-red-600 font-sans font-bold">Bu hazır örnekte hedef kitle, menü ve görünüm tercihleri belirtilmemiş.</span>
                     </div>
                 `;
             } else {
@@ -757,7 +771,7 @@
                             <div class="bg-white/10 p-2 rounded-lg text-center"><div class="text-lg">🌍</div><div class="text-[10px] font-bold">Dünya</div></div>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-[10px] text-emerald-300 font-bold">✨ Detaylı komutla harika tasarım!</span>
+                            <span class="text-[10px] text-emerald-300 font-bold">Belirtilen ayrıntılar bu örnekte tasarıma yansıtılmış.</span>
                             <span class="bg-amber-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">Keşfet 🚀</span>
                         </div>
                     </div>
@@ -771,7 +785,7 @@
             fb.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
             if (isCorrect) {
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
-                fb.innerHTML = '✅ Süper! Sayfanın en üstündeki menü ve logo alanına "Header" denir. (+10 XP)';
+                fb.innerHTML = '✅ Header, sayfanın üst bilgi alanıdır; logo, site adı ve menü içerebilir. Menü bağlantıları nav alanındadır. Bu etkinliğin puanı bir kez verilir.';
                 playTone('success');
                 awardOnce("prior",10);
             } else {
@@ -783,11 +797,17 @@
 
         // Adım 3 Kart Çevirme
         function flipPromptCard(el, id) {
-            el.querySelector('.card-inner').classList.toggle('rotate-y-180');
+            const inner = el.querySelector('.card-inner');
+            const expanded = inner.classList.toggle('rotate-y-180');
+            el.setAttribute('aria-expanded', String(expanded));
+            inner.children[0].setAttribute('aria-hidden', String(expanded));
+            inner.children[1].setAttribute('aria-hidden', String(!expanded));
+            if (expanded) el.setAttribute('aria-describedby', inner.children[1].id);
+            else el.removeAttribute('aria-describedby');
             playTone('click');
             if (!state.flippedCards.has(id)) {
                 state.flippedCards.add(id);
-                awardOnce("card-"+id,5);
+                awardOnce('card-'+id,5);
             }
         }
 
@@ -808,12 +828,13 @@
                 });
                 item.addEventListener('drop', function(e) {
                     e.stopPropagation();
-                    if (dragSrcEl !== this) {
+                    if (dragSrcEl && dragSrcEl !== this && list.contains(dragSrcEl)) {
                         const items = [...list.querySelectorAll('.prompt-sort-item')];
                         const srcIdx = items.indexOf(dragSrcEl);
                         const tgtIdx = items.indexOf(this);
                         if (srcIdx < tgtIdx) this.after(dragSrcEl);
                         else this.before(dragSrcEl);
+                        window.refreshPromptSort?.();
                     }
                     return false;
                 });
@@ -831,17 +852,17 @@
 
             if (order.join(',') === '1,2,3,4') {
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
-                fb.innerHTML = '🎉 Harika! Rol ➔ Konu ➔ Renk & Stil ➔ Bölümler sıralamasını kusursuz kurdun! (+25 XP)';
+                fb.innerHTML = '✅ Bu alıştırmanın örnek düzeni tamamlandı: Amaç ➔ Konu ve kitle ➔ Tasarım ➔ Bölümler. Kendi isteminde farklı açık sıralamalar da kullanabilirsin. Puan bir kez verilir.';
                 playTone('success');
                 awardOnce("sort",25);
             } else {
                 fb.classList.add('bg-rose-100', 'text-rose-700');
-                fb.innerHTML = '❌ Sıralamada hata var! İpucu: Önce yapay zekaya Rol ver, sonra Konuyu söyle, ardından Renkleri ve en son Bölümleri ekle.';
+                fb.innerHTML = 'Bu alıştırmanın örnek düzeniyle henüz eşleşmedi. Amaç, konu ve kitle, tasarım, bölümler sırasını dene. Bu sıra bütün istemler için zorunlu değildir.';
                 playTone('error');
             }
         }
 
-        // Adım 5: Canlı AI Web Stüdyosu
+        // Adım 5: Web Tasarım Laboratuvarı
         function setStudioTheme(theme, btn) {
             state.studioTheme = theme;
             document.querySelectorAll('.theme-choice').forEach(b => b.classList.remove('border-brand-blue', 'ring-2', 'ring-brand-blue'));
@@ -856,7 +877,7 @@
             fb.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
             if (isCorrect) {
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
-                fb.innerHTML = '✅ Harika! Mevcut tasarımı bozmadan hedefe yönelik nokta atışı düzeltme komutu verdin! (+20 XP)';
+                fb.innerHTML = '✅ Soruna yönelik bir düzeltme istedin. Değişiklikten sonra okunabilirliği ve telefon görünümünü yeniden kontrol et. Bu etkinliğin puanı bir kez verilir.';
                 playTone('success');
                 awardOnce("debug-"+caseId,20);
             } else {
@@ -873,38 +894,23 @@
 
         function analyzeFreePrompt() {
             const text = document.getElementById('free-prompt-input').value.toLocaleLowerCase('tr-TR');
-            let score = 0;
-
-            const hasRole = /(tasarımcı|geliştirici|uzman|mühendis|sen bir|rolün)/i.test(text);
-            const hasTopic = /(site|sayfa|kulüp|oyun|uzay|pizza|spor|müzik|kitap|robot|hayvan|doğa|okul|bilim|kedi|matematik)/i.test(text) && text.length > 12;
-            const hasColor = /(renk|mavi|kırmızı|yeşil|mor|sarı|turuncu|siyah|beyaz|pembe|koyu|açık|tema|neon|pastel)/i.test(text);
-            const hasComp = /(kart|buton|menü|başlık|sayaç|galeri|liste|header|footer|bölüm|miyav|oyna)/i.test(text);
-
-            const updateBadge = (id, ok, label) => {
-                const el = document.getElementById(id);
-                if (ok) {
-                    el.className = 'text-emerald-600 font-extrabold';
-                    el.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${label}`;
-                    score += 25;
-                } else {
-                    el.className = 'text-slate-400';
-                    el.innerHTML = `<i class="fa-regular fa-circle"></i> ${label}`;
-                }
-            };
-
-            updateBadge('crit-role', hasRole, 'Rol / Kimlik');
-            updateBadge('crit-topic', hasTopic, 'Konu / Başlık');
-            updateBadge('crit-color', hasColor, 'Renk / Tema');
-            updateBadge('crit-comp', hasComp, 'Kart / Buton / Menü');
-
-            document.getElementById('prompt-quality-bar').style.width = `${score}%`;
-            document.getElementById('custom-prompt-score-badge').innerText = `İstem Gücü: %${score}`;
-
-            const lbl = document.getElementById('prompt-quality-label');
-            if (score === 0) lbl.innerText = 'Yazmaya başla...';
-            else if (score <= 50) { lbl.innerText = 'Geliştirilebilir (Detay ekle)'; lbl.className = 'text-amber-600'; }
-            else if (score === 75) { lbl.innerText = 'Çok İyi!'; lbl.className = 'text-blue-600'; }
-            else { lbl.innerText = 'Süper Prompt! 🌟'; lbl.className = 'text-emerald-600'; }
+            const checks = [
+                ['crit-role', /(amaç|yardım|öğren|öğret|tanıt|koru|paylaş|keşfet|bilgilendir)/.test(text), 'Amaç'],
+                ['crit-topic', /(konu|site|sayfa|kulüp|oyun|uzay|pizza|spor|müzik|kitap|robot|hayvan|doğa|bilim|matematik)/.test(text) && /(için|kitle|öğrenci|arkadaş|ziyaretçi|çocuk|aile|okul)/.test(text), 'Konu ve hedef kitle'],
+                ['crit-color', /(renk|mavi|kırmızı|yeşil|mor|sarı|turuncu|siyah|beyaz|pembe|koyu|açık|tema|neon|pastel|sade)/.test(text), 'Renk / görünüm'],
+                ['crit-comp', /(kart|buton|düğme|menü|başlık|sayaç|galeri|liste|header|footer|bölüm|test)/.test(text), 'Sayfa bölümleri']
+            ];
+            const count = checks.filter(([,found]) => found).length;
+            checks.forEach(([id,found,label]) => {
+                const element = document.getElementById(id);
+                element.className = found ? 'text-emerald-600 font-extrabold' : 'text-slate-500';
+                element.textContent = (found ? '✓ ' : '○ ') + label;
+            });
+            document.getElementById('prompt-quality-bar').style.width = `${count * 25}%`;
+            document.getElementById('custom-prompt-score-badge').textContent = `Bulunan ayrıntılar: ${count}/4`;
+            const label = document.getElementById('prompt-quality-label');
+            label.className = 'text-slate-700';
+            label.textContent = !text.trim() ? 'İstemini yaz; bu kontrolün bulduğu sözcük gruplarını gör.' : count === 4 ? 'Dört ayrıntı grubu da bulundu. Şimdi tasarımı oluşturup sonucu kontrol et.' : `Kontrol edilen dört ayrıntı grubundan ${count} tanesi bulundu. Tanınmayan bir ayrıntıyı kendi gözünle de kontrol et.`;
         }
 
         function buildCustomFreeWebsite() { window.FreeWorkshop?.build(); }
@@ -918,78 +924,114 @@
  {q:"5. Arkadaşın sitende bir sorun bulursa?",opts:["Önerisini dinler, değerlendirir ve düzeltirim","Öneriyi reddederim","Puanımı artırırım"],ans:0,why:"Yapıcı dönüt öğrenmeyi destekler."}
  ];
 
-        function renderFinalQuiz() {
-            const box = document.getElementById('final-quiz-list');
-            if (!box) return;
-            box.innerHTML = quizQuestions.map((item, idx) => `
-                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                    <p class="font-bold text-xs text-slate-800">${item.q}</p>
-                    <div class="space-y-1.5">
-                        ${item.opts.map((opt, oIdx) => `
-                            <button onclick="answerFinalQuiz(${idx}, ${oIdx}, this)" class="q-opt-${idx} w-full text-left p-2.5 rounded-xl bg-white border border-slate-200 hover:border-brand-blue text-xs font-semibold transition">
-                                ${opt}
-                            </button>
-                        `).join('')}
-                    </div>
+        function quizQuestionMarkup(item, idx) {
+            return `<div class="quiz-question p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2" id="final-question-${idx}">
+                <h5 class="font-bold text-slate-800" id="final-question-title-${idx}">${item.q}</h5>
+                <div class="space-y-2" role="group" aria-labelledby="final-question-title-${idx}">
+                    ${item.opts.map((option, answer) => `<button type="button" onclick="answerFinalQuiz(${idx}, ${answer}, this)" class="quiz-choice q-opt-${idx} w-full text-left p-3 rounded-xl bg-white border border-slate-300 hover:border-brand-blue font-semibold transition">${option}</button>`).join('')}
                 </div>
-            `).join('');
+                <div id="quiz-feedback-${idx}" class="quiz-feedback" role="status" aria-atomic="true" tabindex="-1"></div>
+            </div>`;
         }
 
-        function answerFinalQuiz(qIdx, oIdx, btn) {
-            const buttons = document.querySelectorAll(`.q-opt-${qIdx}`);
-            if (Array.from(buttons).some(b => b.disabled)) return;
-            buttons.forEach(b => b.disabled = true);
+        function renderFinalQuiz() {
+            const box = document.getElementById('final-quiz-list');
+            if (box) box.innerHTML = quizQuestions.map(quizQuestionMarkup).join('');
+        }
 
+        function retryFinalQuiz(qIdx) {
+            if (!Number.isInteger(qIdx) || !quizQuestions[qIdx]) return false;
+            const question = document.getElementById(`final-question-${qIdx}`);
+            if (!question) return false;
+            question.outerHTML = quizQuestionMarkup(quizQuestions[qIdx], qIdx);
+            document.querySelector(`.q-opt-${qIdx}`)?.focus();
+            return true;
+        }
+
+        function answerFinalQuiz(qIdx, oIdx, btn, {restoring = false} = {}) {
+            const question = quizQuestions[qIdx];
+            if (!Number.isInteger(qIdx) || !question || !Number.isInteger(oIdx) || oIdx < 0 || oIdx >= question.opts.length) return false;
+            const buttons = document.querySelectorAll(`.q-opt-${qIdx}`);
+            if (buttons[oIdx] !== btn || Array.from(buttons).some(button => button.disabled)) return false;
+            buttons.forEach(button => button.disabled = true);
+            const correct = oIdx === question.ans;
             state.quizAnswered++;
-            if (oIdx === quizQuestions[qIdx].ans) {
-                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
-                playTone('success');
+            if (correct) {
+                btn.classList.add('is-correct');
                 state.quizCorrect++;
-                awardOnce("quiz-"+qIdx,15);
+                awardOnce('quiz-'+qIdx,15);
             } else {
-                btn.classList.add('bg-rose-500', 'text-white', 'border-rose-600');
-                buttons[quizQuestions[qIdx].ans].classList.add('bg-emerald-100', 'border-emerald-500');
-                playTone('error');
+                btn.classList.add('is-wrong');
+                buttons[question.ans].classList.add('is-correct');
             }
-            const explanation=document.createElement('p'); explanation.className='text-sm font-semibold mt-2'; explanation.textContent=quizQuestions[qIdx].why; btn.parentElement.append(explanation); const acc = Math.round((state.quizCorrect / state.quizAnswered) * 100);
-            document.getElementById('modal-quiz').innerText = `%${acc}`;
+            const feedback = document.getElementById(`quiz-feedback-${qIdx}`);
+            feedback.textContent = (correct ? 'Doğru. ' : 'Bu yanıtı yeniden düşün. ') + question.why;
+            if (!correct) {
+                const retry = document.createElement('button');
+                retry.type = 'button';
+                retry.className = 'quiz-retry';
+                retry.textContent = 'Açıklamayı okudum, yeniden dene';
+                retry.setAttribute('aria-label', `${qIdx + 1}. soruyu yeniden dene`);
+                retry.addEventListener('click', () => window.retryFinalQuiz(qIdx));
+                feedback.after(retry);
+            }
+            document.getElementById('modal-quiz').textContent = `${state.quizCorrect} / 5`;
+            if (!restoring) { playTone(correct ? 'success' : 'error'); feedback.focus({preventScroll:true}); }
+            return true;
         }
 
         function submitHomeworkPrompt() {
-            const val = document.getElementById('homework-prompt-input').value.trim();
-            const fb = document.getElementById('hw-feedback');
-            fb.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
-
-            if (val.length >= 25 && window.learningReady && window.learningReady()) {
-                fb.classList.add('bg-emerald-100', 'text-emerald-700');
-                fb.innerHTML = '🏆 Tebrikler! Harika bir web tasarım istemi yazdın ve "AI Web Mimarı" rozetini kazandın! (+40 XP)';
+            const value = document.getElementById('homework-prompt-input').value.trim();
+            const feedback = document.getElementById('hw-feedback');
+            feedback.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
+            if (value.length >= 25 && window.learningReady?.()) {
+                feedback.classList.add('bg-emerald-100', 'text-emerald-700');
+                const awarded = awardOnce('homework',40);
+                feedback.textContent = 'Görevlerini ve öğrenme kontrolünü tamamladın. Tamamlama rozetin kaydedildi.' + (awarded ? ' +40 XP.' : '') + ' Tasarımını amaç, okunabilirlik, bilgi doğruluğu ve yaptığın iyileştirme açısından değerlendir.';
                 playTone('success');
-                awardOnce("homework",40);
                 state.badges = 1;
-                document.getElementById('user-badges-count').innerText = '1';
-                document.getElementById('modal-badges').innerText = '1';
+                document.getElementById('user-badges-count').textContent = '1';
+                document.getElementById('modal-badges').textContent = '1';
             } else {
-                fb.classList.add('bg-rose-100', 'text-rose-700');
-                fb.innerHTML = '⚠️ Önce sekiz görevini, stüdyo kontrolünü ve beş soruyu tamamla. Sonra en az 25 karakterlik kendi istemini yaz.';
+                feedback.classList.add('bg-rose-100', 'text-rose-700');
+                feedback.textContent = value.length < 25 ? 'Taslağın otomatik saklanır. Tamamlamak için en az 25 karakterlik kendi istemini yaz; bu uzunluk bir kalite değerlendirmesi değildir.' : 'Rozet için sekiz görev notunun son hâlini kaydet, stüdyo kontrolünü bitir ve öğrenme kontrolündeki beş soruyu doğru yanıtla. Yanlış soruları yeniden deneyebilirsin.';
                 playTone('error');
             }
         }
 
+        let analyticsOpener;
         function toggleAnalyticsModal() {
-            document.getElementById('analytics-modal').classList.toggle('hidden');
+            const dialog = document.getElementById('analytics-modal');
+            if (dialog.open) dialog.close();
+            else {
+                analyticsOpener = document.activeElement;
+                dialog.showModal();
+                document.getElementById('analytics-close').focus();
+            }
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            goToStep(1);
+            goToStep(1, {focus:false});
             initPromptSort();
             updateStudioPromptText();
             renderFinalQuiz();
+            document.querySelectorAll('[onclick^="flipPromptCard"]').forEach((card, idx) => {
+                const inner = card.querySelector('.card-inner');
+                const back = inner.children[1];
+                back.id = 'prompt-card-detail-' + idx;
+                card.setAttribute('aria-controls', back.id);
+                card.setAttribute('aria-expanded', 'false');
+                card.setAttribute('aria-label', inner.children[0].querySelector('h4').textContent + ': kartı çevir');
+                inner.children[0].setAttribute('aria-hidden', 'false');
+                back.setAttribute('aria-hidden', 'true');
+            });
+            document.getElementById('analytics-modal').addEventListener('close', () => analyticsOpener?.focus());
         });
     </script>
-<script src="site-media.js?v=6" defer></script>
-<script src="site-engine.js?v=6" defer></script>
-<script src="studio.js?v=6" defer></script>
-<script src="learning.js?v=6" defer></script>
-<script src="workshop.js?v=6" defer></script>
+<script src="site-media.js?v=7" defer></script>
+<script src="site-engine.js?v=7" defer></script>
+<script src="studio.js?v=7" defer></script>
+<script src="learning.js?v=7" defer></script>
+<script src="workshop.js?v=7" defer></script>
 </body>
 </html>
