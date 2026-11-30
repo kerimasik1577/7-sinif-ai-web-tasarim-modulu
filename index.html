@@ -39,7 +39,7 @@
         body {
             font-family: 'Nunito', sans-serif;
             background-color: #F8F9FA;
-            user-select: none;
+            user-select: text;
         }
         h1, h2, h3, h4, .font-heading {
             font-family: 'Fredoka', sans-serif;
@@ -112,7 +112,7 @@
             <!-- Teacher/Analytics Modal Button -->
             <div>
                 <button onclick="toggleAnalyticsModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-100 text-brand-blue hover:bg-blue-200 transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-chart-pie"></i> BÖTE Analitik Paneli
+                    <i class="fa-solid fa-chart-pie"></i> Öğrenme raporum
                 </button>
             </div>
         </div>
@@ -612,7 +612,7 @@
                 <!-- Final Quiz -->
                 <div class="lg:col-span-7 bg-white p-6 rounded-3xl shadow-md border border-slate-200 space-y-4">
                     <h4 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                        <i class="fa-solid fa-clipboard-question text-brand-blue"></i> 3 Soruluk Kazanım Kontrolü
+                        <i class="fa-solid fa-clipboard-question text-brand-blue"></i> 5 Soruluk Öğrenme Kontrolü
                     </h4>
                     <div id="final-quiz-list" class="space-y-4"></div>
                 </div>
@@ -623,7 +623,7 @@
                         <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase">🏠 Ev Görevi (Transfer)</span>
                         <h4 class="font-bold text-slate-800 text-base">Kendi Hayalindeki Web Sitesi Promptunu Yaz</h4>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Evde bir yapay zeka aracına yapıştırıp gerçek web siteni oluşturmak için <strong>Rol + Konu + Renk + Bölümler</strong> formülüyle kendi istemini yaz:
+                            Evde bu stüdyoda yeni bir tasarım oluşturmak için <strong>Rol + Konu + Renk + Bölümler</strong> formülüyle kendi istemini yaz:
                         </p>
                         <textarea id="homework-prompt-input" rows="5" placeholder="Örn: Sen uzman bir web tasarımcısısın. 7. sınıf öğrencileri için açık mavi ve beyaz renkli, satranç taktikleri öğreten bir kulüp sitesi tasarla..." class="w-full p-3 rounded-2xl border border-slate-300 text-xs font-semibold focus:outline-none focus:border-brand-blue"></textarea>
                     </div>
@@ -665,7 +665,7 @@
                     <h4 id="modal-xp" class="text-xl font-bold text-brand-blue">0 XP</h4>
                 </div>
                 <div class="bg-purple-50 p-3.5 rounded-2xl">
-                    <span class="text-xs text-slate-500 font-bold">Tamamlanan Adım</span>
+                    <span class="text-xs text-slate-500 font-bold">Tamamlanan Görev</span>
                     <h4 id="modal-steps" class="text-xl font-bold text-brand-purple">1 / 8</h4>
                 </div>
                 <div class="bg-emerald-50 p-3.5 rounded-2xl">
@@ -685,10 +685,10 @@
     </footer>
 
     <script>
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let audioCtx;
         function playTone(type) {
             try {
-                if (audioCtx.state === 'suspended') audioCtx.resume();
+                if (!audioCtx) { const Audio = window.AudioContext || window.webkitAudioContext; if (!Audio) return; audioCtx = new Audio(); } if (audioCtx.state === 'suspended') audioCtx.resume().catch(()=>{});
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.connect(gain);
@@ -782,7 +782,7 @@
                 `;
             } else {
                 playTone('success');
-                addXP(15);
+                awardOnce("demo",15);
                 box.innerHTML = `
                     <div class="w-full h-full bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950 text-white p-3 rounded-lg flex flex-col justify-between text-left">
                         <div class="flex justify-between items-center border-b border-white/10 pb-1.5 text-[10px]">
@@ -811,7 +811,7 @@
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
                 fb.innerHTML = '✅ Süper! Sayfanın en üstündeki menü ve logo alanına "Header" denir. (+10 XP)';
                 playTone('success');
-                addXP(10);
+                awardOnce("prior",10);
             } else {
                 fb.classList.add('bg-rose-100', 'text-rose-700');
                 fb.innerHTML = '❌ Tekrar düşün! Sayfanın en üst başlık/menü bölgesini arıyoruz.';
@@ -825,7 +825,7 @@
             playTone('click');
             if (!state.flippedCards.has(id)) {
                 state.flippedCards.add(id);
-                addXP(5);
+                awardOnce("card-"+id,5);
             }
         }
 
@@ -871,7 +871,7 @@
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
                 fb.innerHTML = '🎉 Harika! Rol ➔ Konu ➔ Renk & Stil ➔ Bölümler sıralamasını kusursuz kurdun! (+25 XP)';
                 playTone('success');
-                addXP(25);
+                awardOnce("sort",25);
             } else {
                 fb.classList.add('bg-rose-100', 'text-rose-700');
                 fb.innerHTML = '❌ Sıralamada hata var! İpucu: Önce yapay zekaya Rol ver, sonra Konuyu söyle, ardından Renkleri ve en son Bölümleri ekle.';
@@ -896,7 +896,7 @@
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
                 fb.innerHTML = '✅ Harika! Mevcut tasarımı bozmadan hedefe yönelik nokta atışı düzeltme komutu verdin! (+20 XP)';
                 playTone('success');
-                addXP(20);
+                awardOnce("debug-"+caseId,20);
             } else {
                 fb.classList.add('bg-rose-100', 'text-rose-700');
                 fb.innerHTML = '❌ Bu komut sorunu çözmez. Mevcut yapıyı koruyarak hatayı tarif etmelisin.';
@@ -996,9 +996,7 @@
 
             if (!state.freeSiteBuilt) {
                 state.freeSiteBuilt = true;
-                addXP(40);
-            } else {
-                addXP(10);
+                awardOnce("free",40);
             }
         }
 
@@ -1031,35 +1029,17 @@
                     <div class="c"><h3>⚡ Bölüm 3</h3><p>Etkileşimli web bileşeni</p></div>
                 </div>
                 <button onclick="this.innerText='🎉 Tıklandı! ('+(++window.c||(window.c=1))+')'">Etkileşim Butonu</button>
-            <script>
-function saveMaarifNote(n) {
- const field=document.getElementById('maarif-note-'+n), status=document.getElementById('maarif-status-'+n);
- if(!field.value.trim()){status.textContent='Önce kendi düşünceni yaz.';return;}
- try {sessionStorage.setItem('aiweb7-note-'+n,field.value.trim());status.textContent='Bu oturum için kaydedildi. İstersen yeniden düzenleyebilirsin.';} catch(e){status.textContent='Tarayıcı kayıt izni vermedi; yanıtını defterine yazabilirsin.';}
-}
-document.addEventListener('DOMContentLoaded',()=>{for(let n=1;n<=8;n++){try{document.getElementById('maarif-note-'+n).value=sessionStorage.getItem('aiweb7-note-'+n)||'';}catch(e){}}});
-</script><script src="studio.js" defer></script>
-</body></html>`;
+            </body></html>`;
         }
 
         // Adım 8: Final Quiz
         const quizQuestions = [
-            {
-                q: "1. Yapay zekaya web sitesi yaptırırken 'Sen uzman bir web tasarımcısısın' cümlesi hangi bileşendir?",
-                opts: ["Rol (Persona)", "Renk Kodu", "Alt Bilgi (Footer)"],
-                ans: 0
-            },
-            {
-                q: "2. Üretilen bir web sitesindeki eksikleri ek komutlar vererek adım adım düzeltmeye ne denir?",
-                opts: ["İterasyon (İyileştirme)", "Format Atma", "Donanım Kurulumu"],
-                ans: 0
-            },
-            {
-                q: "3. Web sitesinin hem bilgisayarda hem de cep telefonunda düzgün görünmesi için prompta ne eklenmelidir?",
-                opts: ["Responsive (Mobil Uyumlu)", "Sadece Siyah Beyaz", "Şifreli Giriş"],
-                ans: 0
-            }
-        ];
+ {q:"1. Bir site hazırlamadan önce neyi belirlemelisin?",opts:["Sadece renkleri","Kimin için ve hangi amaçla yapacağını","En uzun başlığı"],ans:1,why:"Amaç ve hedef kitle tasarım kararlarını yönlendirir."},
+ {q:"2. İsteme hangi bilgiyi eklememelisin?",opts:["Site konusu","Renk tercihi","Ev adresin veya şifren"],ans:2,why:"Kişisel bilgileri korumak dijital güvenliğin parçasıdır."},
+ {q:"3. Üretilen bir bilgi doğru görünüyorsa ne yaparsın?",opts:["Güvenilir bir kaynaktan kontrol ederim","Hemen paylaşırım","Her zaman doğrudur"],ans:0,why:"Yapay zekâ ve örnek içerikler hata içerebilir."},
+ {q:"4. Telefon ekranında yazılar taşarsa ne yaparsın?",opts:["Siteyi silerim","Yazıları gizlerim","Ekrana uyumlu düzen ister ve tekrar denerim"],ans:2,why:"Test ve iyileştirme ile ürün gelişir."},
+ {q:"5. Arkadaşın sitende bir sorun bulursa?",opts:["Önerisini dinler, değerlendirir ve düzeltirim","Öneriyi reddederim","Puanımı artırırım"],ans:0,why:"Yapıcı dönüt öğrenmeyi destekler."}
+ ];
 
         function renderFinalQuiz() {
             const box = document.getElementById('final-quiz-list');
@@ -1088,13 +1068,13 @@ document.addEventListener('DOMContentLoaded',()=>{for(let n=1;n<=8;n++){try{docu
                 btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
                 playTone('success');
                 state.quizCorrect++;
-                addXP(15);
+                awardOnce("quiz-"+qIdx,15);
             } else {
                 btn.classList.add('bg-rose-500', 'text-white', 'border-rose-600');
                 buttons[quizQuestions[qIdx].ans].classList.add('bg-emerald-100', 'border-emerald-500');
                 playTone('error');
             }
-            const acc = Math.round((state.quizCorrect / state.quizAnswered) * 100);
+            const explanation=document.createElement('p'); explanation.className='text-sm font-semibold mt-2'; explanation.textContent=quizQuestions[qIdx].why; btn.parentElement.append(explanation); const acc = Math.round((state.quizCorrect / state.quizAnswered) * 100);
             document.getElementById('modal-quiz').innerText = `%${acc}`;
         }
 
@@ -1103,17 +1083,17 @@ document.addEventListener('DOMContentLoaded',()=>{for(let n=1;n<=8;n++){try{docu
             const fb = document.getElementById('hw-feedback');
             fb.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'bg-emerald-100', 'text-emerald-700');
 
-            if (val.length >= 25) {
+            if (val.length >= 25 && window.learningReady && window.learningReady()) {
                 fb.classList.add('bg-emerald-100', 'text-emerald-700');
                 fb.innerHTML = '🏆 Tebrikler! Harika bir web tasarım istemi yazdın ve "AI Web Mimarı" rozetini kazandın! (+40 XP)';
                 playTone('success');
-                addXP(40);
+                awardOnce("homework",40);
                 state.badges = 1;
                 document.getElementById('user-badges-count').innerText = '1';
                 document.getElementById('modal-badges').innerText = '1';
             } else {
                 fb.classList.add('bg-rose-100', 'text-rose-700');
-                fb.innerHTML = '⚠️ İstem çok kısa! Lütfen Rol, Konu, Renk ve Bölümleri içeren en az 1-2 cümle yaz.';
+                fb.innerHTML = '⚠️ Önce sekiz görevini, stüdyo kontrolünü ve beş soruyu tamamla. Sonra en az 25 karakterlik kendi istemini yaz.';
                 playTone('error');
             }
         }
@@ -1122,12 +1102,14 @@ document.addEventListener('DOMContentLoaded',()=>{for(let n=1;n<=8;n++){try{docu
             document.getElementById('analytics-modal').classList.toggle('hidden');
         }
 
-        window.onload = function() {
+        window.addEventListener("load", function() {
             goToStep(1);
             initPromptSort();
             updateStudioPromptText();
             renderFinalQuiz();
-        };
+        });
     </script>
+<script src="studio.js" defer></script>
+<script src="learning.js" defer></script>
 </body>
 </html>

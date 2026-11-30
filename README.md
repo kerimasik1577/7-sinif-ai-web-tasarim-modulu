@@ -1,67 +1,31 @@
-# 7-sinif-ai-web-tasarim-modulu
+# AI Web Mimarı 7
 
-🚀 **AI Web Mimarı 7: Yapay Zeka İle Web Sitesi Tasarlama (80 Dakikalık İnteraktif Öğrenme Modülü)**
+7. sınıf öğrencileri (12–13 yaş) için iki ders saatlik (80 dakika) etkileşimli web tasarım modülü. Gagné'nin öğretim etkinlikleri korunur; Türkiye Yüzyılı Maarif Modeli'nin beceri, değer, farklılaştırma ve öğrenme kanıtı yaklaşımıyla ilişkilendirilir. Bu çalışma resmî program onayı veya doğrulanmış 7. sınıf kazanım eşleştirmesi iddiası taşımaz.
 
-[![BÖTE](https://img.shields.io/badge/B%C3%96TE-4.%20S%C4%B1n%C4%B1f%20Portfolyo%20Projesi-6C5CE7?style=for-the-badge)](https://github.com/)
-[![Hedef Kitle](https://img.shields.io/badge/Hedef%20Kitle-7.%20S%C4%B1n%C4%B1f%20(12--13%20Ya%C5%9F)-0984E3?style=for-the-badge)](https://github.com/)
-[![Pedagoji](https://img.shields.io/badge/Model-Gagne'nin%209%20%C3%96%C4%9Fretim%20Etkinli%C4%9Fi-00B894?style=for-the-badge)](https://github.com/)
-[![Süre](https://img.shields.io/badge/Ders%20Plan%C4%B1-80%20Dakika%20(40%2B40)-FDCB6E?style=for-the-badge)](https://github.com/)
+[Canlı uygulama](https://kerimasik1577.github.io/7-sinif-ai-web-tasarim-modulu/)
 
-🔗 **[Canlı Uygulamayı Aç (GitHub Pages)](https://kerimasik1577.github.io/7-sinif-ai-web-tasarim-modulu/)**
+## Öğrenme akışı
 
----
+| Süre | Görev | Öğrenme kanıtı |
+|---|---|---|
+| 0–10 dk | İki istemi karşılaştır | Gözlem ve gerekçe |
+| 10–20 dk | Web bölümlerini keşfet | Bölümün işlevi |
+| 20–35 dk | Açık ve güvenli istem yaz | Kişisel bilgi içermeyen istem |
+| 35–45 dk | İstemi düzenle | Akran önerisi |
+| 45–60 dk | Web tasarım stüdyosu | HTML ürünü, ekran testi ve öz değerlendirme |
+| 60–65 dk | Hatayı bul | İyileştirme önerisi |
+| 65–75 dk | Serbest istemi dene | İlk ve son tasarım farkı |
+| 75–80 dk | Öğrenme kontrolü | Beş soru ve yansıtma |
 
-## 📌 Proje Hakkında
+## Kullanım
 
-**7-sinif-ai-web-tasarim-modulu**, Ortaokul 7. sınıf Bilişim Teknolojileri ve Yazılım dersi öğrencilerine **İstem Mühendisliği (Prompt Engineering)** ve **Web Arayüz Tasarımı** becerilerini yaparak-yaşayarak kazandırmak amacıyla geliştirilmiş web tabanlı etkileşimli bir öğretim materyalidir.
+- index.html dosyasını modern tarayıcıda açın. studio.js ve learning.js aynı klasörde bulunmalıdır.
+- Stüdyo yerel şablon simülasyonudur; gerçek üretken yapay zekâ servisi veya API anahtarı kullanmaz.
+- Öğrenci başlık, hedef kitle, içerik, renk, bölümler ve etkileşim seçer; bölüm sırasını sürükleyerek veya düğmelerle değiştirir. Ürünü iki ekran genişliğinde dener ve HTML olarak indirir.
+- Öğrenme raporu, görev notları ve tasarım aynı tarayıcı oturumunda tutulur. Ortak bilgisayarda yeni öğrenci için sıfırlama kullanılmalıdır. Kişisel bilgi girilmemelidir.
+- Arayüzün mevcut Tailwind, ikon ve yazı tipi CDN bağımlılıkları internet gerektirebilir; öğrenci girdileri bir AI API'sine gönderilmez.
+- XP, öğrenme kanıtının yerine geçmez. Öğretmen ürünün amacını, okunabilirliğini, doğruluğunu, güvenliğini ve iyileştirme gerekçesini ayrıca değerlendirir.
 
-Pasif konu anlatımı yerine **"Önce Etkileşim, Sonra Öz-Özet"** ilkesini benimseyen platform; 80 dakikalık (2 ders saati) akışı **Robert Gagne’nin 9 Öğretim Etkinliği Modeli** ve **TPAB (TKPACK)** çerçevesiyle bütünleştirir.
+## Öğretmen için kısa değerlendirme
 
----
-
-## 🧠 80 Dakikalık Öğretim Tasarımı ve Ders Akışı
-
-| Zaman Dilimi | Gagne Öğretim Etkinliği | Platform Modülü & Etkileşim Türü |
-| :--- | :--- | :--- |
-| **00 – 10. Dk** | **1. Dikkat Çekme** | *Zayıf Prompt vs. Profesyonel Prompt* Canlı Karşılaştırma Simülatörü |
-| **10 – 20. Dk** | **2. Hedefler & 3. Ön Bilgiler** | Kazanım Kartları ve Web Arayüz Bileşenleri (*Header / Footer*) Kontrolü |
-| **20 – 35. Dk** | **4. Uyarıcı Materyali Sunma** | 4 Altın Kural Etkileşimli Çevrilebilir Bilgi Kartları (*Flip Cards*) |
-| **35 – 45. Dk** | **5. Öğrenme Rehberliği Sağlama** | Sürükle-Bırak (*Drag & Drop*) Prompt Sıralama Atölyesi |
-| **45 – 60. Dk** | **6. Performansı Ortaya Çıkarma** | **Canlı AI Web Tasarım Stüdyosu** (Parametrik Web Sitesi Üretici) |
-| **60 – 65. Dk** | **6. Performans (Debugging)** | **Prompt Tamircisi:** İterasyon ve Mobil Uyumluluk (*Responsive*) Vakaları |
-| **65 – 75. Dk** | **6 & 7. Serbest Üretim & Dönüt** | **Serbest Prompt Yazarlığı & Gerçek AI Kod Üretici** (`iframe` Önizleme) |
-| **75 – 80. Dk** | **8. Değerlendirme & 9. Transfer** | 3 Soruluk Kazanım Testi, Rozet Sistemi ve Ev Proje Görevi |
-
----
-
-## ✨ Öne Çıkan Özellikler
-
-* **✍️ Serbest Prompt Analizörü ve Canlı HTML Üretici:** Öğrencilerin kendi cümleleriyle yazdıkları istemleri **Rol, Konu, Renk/Tema ve Bileşen** kriterlerine göre gerçek zamanlı puanlar; Gemini AI API (ve çevrimdışı akıllı yedek motor) ile çalışan gerçek bir web sayfası oluşturup tarayıcı içinde canlı sunar.
-* **🎮 Oyunlaştırma (Gamification):** Dinamik XP puan sistemi, adım ilerleme çubuğu, Web Audio API ile tarayıcı içi sentezlenen başarı/hata ses efektleri ve *AI Web Mimarı* başarı rozeti.
-* **📊 BÖTE Öğrenme Analitiği Paneli:** Öğrencinin toplam XP puanını, tamamladığı adım sayısını, rozet durumunu ve quiz doğruluk oranını anlık raporlayan değerlendirme ekranı.
-* **⚡ Sıfır Bağımlılık (Single-File SPA):** Kurulum gerektirmeyen tek dosyalık (`index.html`) mimarisi ile tüm masaüstü ve mobil tarayıcılarda doğrudan çalışır.
-
----
-
-## 🛠️ Kullanılan Teknolojiler
-
-* **Yapı & Arayüz:** HTML5, Tailwind CSS, FontAwesome, Google Fonts (*Fredoka & Nunito*)
-* **Etkileşim & Mantık:** Vanilla JavaScript (ES6+), HTML5 Drag & Drop API, Web Audio API, Sandboxed `iframe` (`srcdoc`)
-* **Yapay Zeka Entegrasyonu:** Google Gemini API (`gemini-3-flash-preview`) + Çevrimdışı Akıllı Şablon Motoru
-
----
-
-## 🚀 Yerel Bilgisayarda Çalıştırma
-
-1. Depoyu klonlayın:
-   ```bash
-   git clone https://github.com/KULLANICI_ADINIZ/7-sinif-ai-web-tasarim-modulu.git
-   ```
-2. Klasör içerisindeki `index.html` dosyasına çift tıklayarak herhangi bir modern tarayıcıda açın.
-
----
-
-## 👩‍💻 Geliştirici
-
-**Bilgisayar ve Öğretim Teknolojileri Eğitimi (BÖTE) — 4. Sınıf Öğrencisi**  
-*Öğretim Tasarımı • Eğitsel Arayüz Geliştirme (UI/UX) • Oyunlaştırma • Yapay Zeka Destekli Öğrenme Ortamları*
+Her ölçüt için 0 (henüz yok), 1 (destekle), 2 (bağımsız) verilebilir: amaç ve hedef kitle; anlaşılır içerik; okunabilir ve uyarlanabilir tasarım; güvenli ve doğrulanmış bilgi; test ve iyileştirme gerekçesi. Toplam 10 puan. Bu rubrik öneridir, resmi notlandırma değildir.
